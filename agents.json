@@ -1,0 +1,472 @@
+{
+  "$schema": "https://agents.json.schema.x402-research.local/agent-manifest-v1",
+  "name": "x402-research",
+  "displayName": "Paid x402 research APIs",
+  "description": "Thirty-four USDC-per-call APIs served over the x402 protocol (HTTP 402, v2 exact, EIP-3009) — a positioned research toolkit: 10 core SKUs, the Research Pass bundle, an ops tier for agent fleets (reliability, directories, protocol conformance, security posture, settlement certificates, spend analytics, price benchmarking), and a secondary catalog. No API key, no signup, no KYC. Failed or invalid calls are never charged — settlement happens only after the handler returns success.",
+  "version": "2026.12.16.1",
+  "protocol": {
+    "name": "x402",
+    "version": "v2",
+    "scheme": "exact",
+    "spec": "https://www.x402.org",
+    "payment": {
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "asset_symbol": "USDC",
+      "pay_to": "0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997",
+      "facilitator": "https://facilitator.payai.network",
+      "mechanism": "Unauthenticated call -> 402 challenge -> sign EIP-3009 USDC authorization -> retry with X-PAYMENT header -> facilitator settles on-chain after success.",
+      "note": "The challenge served on any unpaid request is authoritative."
+    }
+  },
+  "capabilities": [
+    {
+      "id": "research-pass",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/research-pass",
+      "method": "POST",
+      "price_usd": 0.05,
+      "summary": "FLAGSHIP BUNDLE: one call, one receipt = cited quick answer + independent fact-check (verifies its own answer by default) + full ranked source list; any engine failure is never charged",
+      "input": {
+        "topic": "10-200 chars (required)",
+        "claim": "10-300 chars (optional verification target)",
+        "recency_days": "0|7|30|90|365",
+        "max_sources": "4-6"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "wallet-balance",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/wallet-balance",
+      "method": "GET",
+      "price_usd": 0.001,
+      "summary": "Live native-asset balance for any address via public RPCs",
+      "input": {
+        "chain": "btc|eth|base|sol|tron|ronin",
+        "address": "string"
+      },
+      "input_source": "query"
+    },
+    {
+      "id": "quick-brief",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/quick-brief",
+      "method": "POST",
+      "price_usd": 0.01,
+      "summary": "Snippet-level cited digest from one live web search, ~seconds; confidence capped at medium by design (no page reads)",
+      "input": {
+        "topic": "10-200 chars (required)",
+        "recency_days": "0|7|30|90|365",
+        "max_findings": "3-6"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "research-brief",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/research-brief",
+      "method": "POST",
+      "price_usd": 0.05,
+      "summary": "Flagship: cited research brief synthesized from 3-6 live web sources (summary, per-claim sourced key findings, confidence, caveats)",
+      "input": {
+        "topic": "10-200 chars (required)",
+        "focus": "optional angle",
+        "max_sources": "3-6",
+        "recency_days": "0|7|30|90|365"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "fact-check",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/fact-check",
+      "method": "POST",
+      "price_usd": 0.02,
+      "summary": "Verify a claim against live web evidence: verdict (supported/refuted/partially_supported/unverifiable) with per-evidence stance + citations; 3-6 full pages read; never guesses — thin evidence returns unverifiable",
+      "input": {
+        "claim": "10-300 chars (required)",
+        "context": "<=200 chars scope/angle",
+        "recency_days": "0|7|30|90|365",
+        "max_sources": "3-6"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "url-digest",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/url-digest",
+      "method": "POST",
+      "price_usd": 0.02,
+      "summary": "Structured digest of ONE live page: page type, summary, 3-8 key points, entities, verbatim quotes (server-verified against the page text — never invented)",
+      "input": {
+        "url": "public http(s) URL (required)",
+        "max_points": "3-8"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "qa-answer",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/qa-answer",
+      "method": "POST",
+      "price_usd": 0.02,
+      "summary": "Answer one question grounded ONLY in one live page; verbatim citations; found_in_page=false when the page does not answer (never guesses beyond the page)",
+      "input": {
+        "url": "public http(s) URL (required)",
+        "question": "10-300 chars (required)"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "market-pulse",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/market-pulse",
+      "method": "POST",
+      "price_usd": 0.03,
+      "summary": "Cited live snapshot of a crypto asset/sector: price context, momentum (bullish/bearish/mixed/unclear) with evidence, news drivers, risks. Informational only — not financial advice",
+      "input": {
+        "asset": "3-80 chars (required)",
+        "recency_days": "1|7|30",
+        "max_sources": "3-6"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "image-brief",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/image-brief",
+      "method": "POST",
+      "price_usd": 0.03,
+      "summary": "Vision-language analysis of one image: description, objects, ALL text-in-image transcribed, style, dominant colors, reuse suggestions; describes only what is visible",
+      "input": {
+        "image_url": "public http(s) image URL (required)",
+        "focus": "<=200 chars"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "data-extract",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/data-extract",
+      "method": "POST",
+      "price_usd": 0.04,
+      "summary": "Extract up to 6 requested fields from one live page as JSON; each value carries a verbatim-verified evidence quote or an honest null (not found)",
+      "input": {
+        "url": "public http(s) URL (required)",
+        "fields": "[{name, description?}] 1-6 items (required)"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "compare-brief",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/compare-brief",
+      "method": "POST",
+      "price_usd": 0.05,
+      "summary": "Cited head-to-head comparison of 2-4 subjects: per-cell-cited comparison matrix + key decision-relevant differences; insufficient_data cells labeled honestly",
+      "input": {
+        "subjects": "[3-80 chars] 2-4 items (required)",
+        "aspects": "[<=40 chars] 1-4 items",
+        "max_sources_per_subject": "2-3"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "deep-dossier",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/deep-dossier",
+      "method": "POST",
+      "price_usd": 1,
+      "summary": "Deep research dossier ($1): LLM-planned 3-4 research angles (or your aspects), one live search per angle, 8-14 full sources, parallel section drafts + final cross-cutting weave (executive summary, themes, contradictions, open questions, outlook); auditable methodology field; up to 5 minutes, failures never charged",
+      "input": {
+        "topic": "10-200 chars (required)",
+        "focus": "optional angle, <=300 chars",
+        "aspects": "[6-80 chars] 1-4 caller-chosen research angles",
+        "max_sources": "8-14 (default 12)",
+        "recency_days": "0|7|30|90|365"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "web-search",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/web-search",
+      "method": "POST",
+      "price_usd": 0.005,
+      "summary": "RAW ranked web search results (url/title/snippet/host/date, provider ranking order, no LLM, no page reads, seconds of latency) — the highest-volume lane of agentic commerce; count=0 is a truthful charged answer",
+      "input": {
+        "query": "2-200 chars (required)",
+        "num": "3-10 (default 6)",
+        "recency_days": "0|7|30|90|365"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "page-read",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/page-read",
+      "method": "POST",
+      "price_usd": 0.01,
+      "summary": "RAW page text extraction — the live page's own content (markup/scripts stripped) up to your max_chars budget, without a browser; exact char count + truncated flag reported; <200-char pages are never charged",
+      "input": {
+        "url": "public http(s) URL (required)",
+        "max_chars": "1000-24000 (default 12000)"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "speech-synth",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/speech-synth",
+      "method": "POST",
+      "price_usd": 0.02,
+      "summary": "Text-to-speech: one utterance (<=1024 chars) -> natural audio as base64 (wav self-describing container or headerless pcm; 7 voices; 0.5-2x speed); actual bytes/format reported; over-length text rejected, never silently truncated",
+      "input": {
+        "text": "1-1024 chars (required)",
+        "voice": "tongtong|chuichui|xiaochen|jam|kazi|douji|luodo",
+        "speed": "0.5-2.0",
+        "format": "wav|pcm"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "transcribe",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/transcribe",
+      "method": "POST",
+      "price_usd": 0.03,
+      "summary": "Speech-to-text of a public WAV or WebM audio URL (<=25 MB — the upstream converts these two formats only): actual downloaded bytes/content-type + the ASR's plain transcript; text=\"\" with a note is the honest no-speech result",
+      "input": {
+        "audio_url": "public http(s) WAV or WebM audio URL (required)"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "image-gen",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/image-gen",
+      "method": "POST",
+      "price_usd": 0.05,
+      "summary": "Image generation: descriptive prompt -> generated image as base64 (7 aspect ratios, 720x1440 to 1440x720); mime detected from magic bytes, actual byte length reported; self-contained bytes, upstream refusals never charged",
+      "input": {
+        "prompt": "10-2000 chars (required)",
+        "size": "7 supported sizes (default 1024x1024)"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "video-brief",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/video-brief",
+      "method": "POST",
+      "price_usd": 0.1,
+      "summary": "Structured video understanding of a public video URL: summary, per-scene descriptions with approximate time refs, actions in chronological order, ALL on-screen text transcribed, subjects, mood, confidence; transport (remote/inline) disclosed",
+      "input": {
+        "video_url": "public http(s) video URL (required)",
+        "focus": "<=200 chars angle"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "risk-passport",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/risk-passport",
+      "method": "POST",
+      "price_usd": 0.05,
+      "summary": "Ready-to-act risk screening of a contract/token/project/domain/handle BEFORE interacting: adversarial dual live-web search, severity-tagged cited signals, branchable verdict (elevated_caution|no_public_red_flags_found|insufficient_data); engine-enforced honesty floors; NOT AML/KYC compliance screening",
+      "input": {
+        "subject": "3-200 chars (required)",
+        "context": "<=200 chars scope"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "entity-brief",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/entity-brief",
+      "method": "POST",
+      "price_usd": 0.25,
+      "summary": "Public-source entity enrichment (the market's highest willingness-to-pay lane): company/project/protocol/product/org/public-figure name in -> structured cited profile out (entity_type, summary, aliases, cited key facts, timeline, recent signals, ambiguity note); ambiguity flagged, never merged",
+      "input": {
+        "entity": "3-120 chars (required)",
+        "focus": "<=200 chars angle"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "url-summary",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/url-summary",
+      "method": "POST",
+      "price_usd": 0.02,
+      "summary": "Distills the page you already have: summary + section-hinted key points from one live URL, no search step, fast; unreadable pages are never charged",
+      "input": {
+        "url": "public http(s) URL (required)",
+        "detail": "brief|standard|detailed",
+        "max_points": "3-8"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "price-check",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/price-check",
+      "method": "POST",
+      "price_usd": 0.02,
+      "summary": "Live asset price from fresh web sources: engine-computed median with outlier rejection, spread-based agreement rating (tight/loose/divergent), per-mention citations; 60s result cache disclosed in the response",
+      "input": {
+        "asset": "2-40 chars, e.g. 'BTC' | 'ethereum' | 'SOL' (required)",
+        "quote": "USD (default; only supported quote)"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "code-review",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/code-review",
+      "method": "POST",
+      "price_usd": 0.05,
+      "summary": "Senior-style review of a code snippet: severity/category-tagged findings with line hints and actionable suggestions, overall assessment and risk level; zero findings is a valid honest answer for clean code",
+      "input": {
+        "language": "2-30 chars (required)",
+        "code": "10-8000 chars (required)",
+        "focus": "all|security|bugs|performance"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "sentiment-scan",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/sentiment-scan",
+      "method": "POST",
+      "price_usd": 0.03,
+      "summary": "Live-web sentiment for a topic: dual search, 4-8 sources (top 4 read in full, rest snippet-basis, honestly labeled), per-source stance, engine-computed stance breakdown and -1..1 score, LLM narrative + cited drivers",
+      "input": {
+        "topic": "10-200 chars (required)",
+        "recency_days": "0|7|30",
+        "max_sources": "4-8"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "source-list",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/source-list",
+      "method": "POST",
+      "price_usd": 0.02,
+      "summary": "One live web search into a deterministic, relevance-ranked reading list (title, URL, date, host, snippet); no LLM, no page reads — the fastest SKU in the catalog",
+      "input": {
+        "topic": "10-200 chars (required)",
+        "recency_days": "0|7|30|90|365",
+        "max_sources": "5-12"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "reliability-audit",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/reliability-audit",
+      "method": "POST",
+      "price_usd": 0.02,
+      "summary": "Endpoint reliability audit for AI agent fleets: up to 3 public endpoints live-probed in one paid call (reachability, first-connection latency, redirects, TLS, optional x402 paywall probe) with fleet score and repair checklist — 3-for-1 bonus by design",
+      "input": {
+        "targets": "array of 1-3 public http(s) URLs (required)",
+        "probe_x402": "boolean, optional"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "fleet-audit",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/fleet-audit",
+      "method": "POST",
+      "price_usd": 0.05,
+      "summary": "Batch reliability audit for fleet operators: up to 25 public endpoints live-probed in one paid call (reachability, latency, redirects, TLS, optional x402 paywall probe) with fleet score, verdicts and repair checklist — 25-for-1 bonus; same probe core as reliability-audit",
+      "input": {
+        "targets": "array of 1-25 public http(s) URLs (required)",
+        "probe_x402": "boolean, optional"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "directory-health",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/directory-health",
+      "method": "POST",
+      "price_usd": 0.05,
+      "summary": "Directory health feed: up to 50 public endpoints probed in one paid call, each returning a flat import-ready row {url, status, ok, latency_ms, x402_alive, checked_at}; the x402 paywall probe is always on — 50-for-1, made to map straight into catalog rows",
+      "input": {
+        "targets": "array of 1-50 public http(s) URLs (required)"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "x402-conformance",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/x402-conformance",
+      "method": "POST",
+      "price_usd": 0.02,
+      "summary": "Field-level x402 v2 conformance verdict for up to 3 paid endpoints: fetches the Payment-Required challenge, decodes it and validates x402Version, scheme, payTo, network, price format, resource binding and discovery-extension meta-schema — conformant | non-conformant with the exact defect list",
+      "input": {
+        "targets": "array of 1-3 public http(s) URLs (required)"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "catalog-sync",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/catalog-sync",
+      "method": "POST",
+      "price_usd": 0.03,
+      "summary": "Fresh facilitator discovery census (~21k rows / ~2.3k hosts) with optional diff-since-date: new_since (upstream lastUpdated) and removed_since (vs stored baseline snapshot) — the diff directories cannot get from raw discovery; ≤1h shared census cache",
+      "input": {
+        "since": "YYYY-MM-DD, optional — enables the diff"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "x402-security-scan",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/x402-security-scan",
+      "method": "POST",
+      "price_usd": 0.05,
+      "summary": "Multi-vector security posture pass for up to 10 paid endpoints in one call: TLS enforcement, x402 challenge hygiene (payTo validity/risk flags, network format, version), advertised-vs-charged price drift against the target's own llms.txt, security headers, discovery surfaces — severity-ranked findings, 0-100 posture score and a remediation checklist; the security lens that complements x402-conformance without overlapping it",
+      "input": {
+        "targets": "array of 1-10 public http(s) URLs (required)"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "settlement-certificate",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/settlement-certificate",
+      "method": "POST",
+      "price_usd": 0.03,
+      "summary": "On-chain receipt → machine-readable certificate in one call: Base receipt lookup, status 0x1 verdict, USDC Transfer log decode (from/to/amount), block timestamp, confirmations, Basescan link, match verdicts against your expected payTo/amount — dispute-grade evidence for marketplace and buyer receipt chore; not-found txids reported honestly",
+      "input": {
+        "txid": "0x<64-hex Base tx hash> (required)",
+        "expected": "{ pay_to?, amount_usd? }, optional"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "buyer-spend-report",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/buyer-spend-report",
+      "method": "POST",
+      "price_usd": 0.04,
+      "summary": "Buyer-side agent spend analytics in one call: chunked eth_getLogs scan of USDC transfers FROM any buyer address, per-payee aggregation (top 10), totals, transactions, avg per call, run-rate per hour, concentration flags, optional budget verdict — with an honest-coverage contract that states the exact scanned block range",
+      "input": {
+        "address": "0x<buyer EVM address> (required)",
+        "lookback_blocks": "integer, optional",
+        "budget_usd": "number, optional"
+      },
+      "input_source": "json-body"
+    },
+    {
+      "id": "price-intel",
+      "endpoint": "https://x402-api-h11q.zai-ai.site/api/x402/price-intel",
+      "method": "POST",
+      "price_usd": 0.04,
+      "summary": "Cross-ecosystem price benchmarking in one call: live facilitator discovery census (shared 1h cache), price distribution for your category (min/p25/median/p75/p90/max/mean), your price's percentile position with a competitive verdict (underpriced | competitive | premium), nearest-neighbor listings, category counts — pricing evidence instead of gut feeling",
+      "input": {
+        "category": "search|content|data|media|infra|code, optional",
+        "price_usd": "number, optional"
+      },
+      "input_source": "json-body"
+    }
+  ],
+  "track_record": {
+    "settled_sales": 36,
+    "total_usdc_settled": "1.60264",
+    "repeat_buyer": true,
+    "first_settled_sale": "2026-10-16",
+    "settlement_txs": [
+      "0x25da45482f20f0afc4c7e68963038bfac1dfa733b8a767b4cc849c1fbb17efac",
+      "0xd6078de42f0490114529f0ca50cff124aacbff0ea2017b0024015a1d91c3840c"
+    ],
+    "verify": "Every settlement is a public Base mainnet USDC transfer to the pay_to address above — check the tx hashes on Basescan. Settled sales to date: 36 incl. a repeat external buyer; lifetime settled 1.60264 USDC.",
+    "guarantee": "Failures, timeouts, and invalid input are never charged — settlement happens only after the handler returns a successful 200 response."
+  },
+  "guarantees": [
+    "No per-call charge for invalid input, rate-limit rejections, upstream failures, or timeouts",
+    "Snippet-level vs full-page depth is disclosed per tier and never overstated",
+    "Machine-readable catalog cross-references: /llms.txt, /openapi.json, /.well-known/x402"
+  ],
+  "rate_limits": {
+    "policy": "per-IP sliding window; 429 with Retry-After when exceeded"
+  },
+  "discovery": {
+    "llms_txt": "https://x402-api-h11q.zai-ai.site/llms.txt",
+    "openapi_json": "https://x402-api-h11q.zai-ai.site/openapi.json",
+    "well_known_x402": "https://x402-api-h11q.zai-ai.site/.well-known/x402"
+  }
+}
