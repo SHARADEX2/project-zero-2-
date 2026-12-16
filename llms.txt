@@ -1,0 +1,398 @@
+# The verified research toolkit for AI agents (x402, USDC on Base)
+
+> Thirty-four USDC-per-call APIs served over the x402 protocol (HTTP 402) — a positioned toolkit of ten core research, verification and data SKUs, a Research Pass bundle, an ops tier for agent fleets and directories, and a secondary catalog. No API key, no signup, no KYC: an unauthenticated call receives a standard x402 v2 `exact` Payment-Required challenge; sign it (EIP-3009) and the paid result returns, with on-chain settlement handled by a facilitator. Failed or invalid calls are never charged — settlement happens only after the handler returns success. Funnel telemetry is public at https://x402-api-h11q.zai-ai.site/api/x402/metrics (served 402 challenges and paid calls per SKU).
+
+## Track record (verified on-chain — check the payTo on Basescan)
+
+- Settled x402 payments to date: 36 (1.132 USDC total, Base mainnet USDC transfers — verify every tx on Basescan for the payTo below).
+- Honest attribution: 30 of the 36 are marketplace listing-verification challenges (exchanges re-verifying our own listings — SELF-VALIDATION, not organic demand). The 6 organic external paid calls (0.181 USDC) include: the two October sales below, and a professional ecosystem-wide x402 buyer who made a $0.001 handshake call on Dec 8, then returned Dec 14 and paid $0.12 across 3 calls in one session — repeat usage is real, not speculation.
+- Earliest settlement transactions (Base mainnet USDC transfers to payTo):
+  - 0x25da45482f20f0afc4c7e68963038bfac1dfa733b8a767b4cc849c1fbb17efac
+  - 0xd6078de42f0490114529f0ca50cff124aacbff0ea2017b0024015a1d91c3840c
+- Repeat-buyer settlements (2026-12-14):
+  - 0x930246d6c454f8cc15a1b0dcf9ebcf4e1615034278ecbdfa32f0b0e6212e64ad
+  - 0xa456878baa2c15b7d2dfac43d8a3878634ffa923ac033a917f536100cd8e6ec8
+  - 0xbfcccf114dc33cfcd4fabe592ec0b4441781786159d56fa03470552d51cc40aa
+- Guarantee: Failures, timeouts, and invalid input are never charged — settlement happens only after the handler returns a successful 200 response.
+- Ledger evidence: every settled sale above is a public Base mainnet USDC transfer to the payTo below — verify the amounts and tx hashes directly on Basescan.
+
+## Payment config (mirror of the live 402 challenge)
+
+| Property | Value |
+|---|---|
+| Protocol | x402 v2, scheme `exact` |
+| Network | `eip155:8453` (Base mainnet) |
+| Asset | USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` |
+| Recipient (payTo) | `0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997` |
+| Facilitator | https://facilitator.payai.network |
+| Pricing (core) | research-pass $0.05 · quick-brief $0.01 · research-brief $0.05 · fact-check $0.02 · web-search $0.005 · page-read $0.01 · data-extract $0.04 · price-check $0.02 · market-pulse $0.03 · code-review $0.05 · wallet-balance $0.001 (all per call) |
+| Pricing (secondary) | url-digest $0.02 · url-summary $0.02 · qa-answer $0.02 · source-list $0.02 · sentiment-scan $0.03 · compare-brief $0.05 · image-brief $0.03 · image-gen $0.05 · video-brief $0.10 · speech-synth $0.02 · transcribe $0.03 · risk-passport $0.05 (all per call) |
+| Pricing (ops) | reliability-audit $0.02 (3 targets) · fleet-audit $0.05 (25 targets, 25-for-1) · directory-health $0.05 (50 endpoints, import-ready rows) · x402-conformance $0.02 (field-level challenge validator) · catalog-sync $0.03 (discovery census + diff) · x402-security-scan $0.05 (multi-vector security posture, 10 targets) · settlement-certificate $0.03 (on-chain receipt → certificate) · buyer-spend-report $0.04 (agent spend analytics) · price-intel $0.04 (ecosystem price benchmark) — all per call |
+| Pricing (premium) | deep-dossier $1.00 · entity-brief $0.25 (parked) |
+
+The challenge served on any unpaid request is authoritative — if this table and the challenge ever disagree, trust the challenge.
+
+## Core toolkit (what most agents need, in task order)
+
+### 1. Research Pass — $0.05/call (bundle: answer + verification + sources in one receipt)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/research-pass
+- Input: JSON `{ "topic": "10-200 chars", "claim"?: "10-300 chars (optional — target verification at a specific assertion)", "recency_days"?: 0|7|30|90|365 (default 30), "max_sources"?: 4-6 (default 4) }`
+- Does: one call, one receipt = a cited quick answer (quick-brief engine) + an INDEPENDENT fact-check + the full ranked source list. By default the fact-check leg verifies the pass's own answer (a self-verified answer); supply `claim` to target a specific assertion. Any engine failure fails the whole pass — never charged. Same total price as buying the three SKUs separately; the value is one round-trip, one on-chain receipt, and built-in verification.
+- Example success response:
+```json
+{ "ok": true, "pass": "research-pass", "topic": "...",
+  "quick_brief": { "answer": "1-2 sentence cited answer", "key_points": [{ "point": "...", "source_url": "https://..." }] },
+  "fact_check": { "claim": "...", "verdict": "supported|refuted|partially_supported|unverifiable", "verdict_confidence": "medium", "evidence": [{ "point": "...", "stance": "supports", "source_url": "https://..." }] },
+  "source_list": { "count": 8, "sources": [{ "rank": 1, "url": "https://...", "title": "...", "date": "2026-12-01", "host": "example.com", "snippet": "..." }] },
+  "bundle": { "sku": "research-pass", "price": "$0.05" },
+  "generated_at": "...", "disclosure": "..." }
+```
+
+### 2. Quick Brief — $0.01/call (cited quick answer from one live web search, in seconds)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/quick-brief
+- Input: JSON `{ "topic": "10-200 chars", "recency_days"?: 0|7|30|90|365, "max_findings"?: 3-6 (default 4) }`
+- Does: one live web search → snippet-level digest with 3-6 cited key points, in seconds (no full-page reads; for depth use the Research Brief).
+- Example success response:
+```json
+{ "ok": true, "topic": "...", "answer": "1-2 sentence direct answer",
+  "key_points": [{ "point": "...", "source_url": "https://...", "source_title": "...", "source_date": null }],
+  "sources": [{ "url": "https://...", "title": "...", "date": null, "retrieved_at": "...", "basis": "snippet" }],
+  "caveats": "...", "generated_at": "..." }
+```
+
+### 3. Research Brief — $0.05/call (cited research brief from 3-6 live sources, per-claim citations)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/research-brief
+- Input: JSON `{ "topic": "10-200 chars", "focus"?: "angle", "max_sources"?: 3-6 (default 4), "recency_days"?: 0|7|30|90|365 }`
+- Does: live web search + reads 3-6 full sources + cited synthesis.
+- Example success response:
+```json
+{ "ok": true, "topic": "...", "summary": "2-4 sentence synthesis",
+  "key_findings": [{ "point": "...", "source_url": "https://...", "source_title": "...", "source_date": "2026-09-01" }],
+  "sources": [{ "url": "https://...", "title": "...", "date": "2026-09-01", "retrieved_at": "..." }],
+  "confidence": "high|medium|low", "caveats": "...", "generated_at": "...", "disclosure": "..." }
+```
+
+### 4. Fact Check — $0.02/call (claim verification with per-evidence stance and citations — never guesses)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/fact-check
+- Input: JSON `{ "claim": "10-300 chars", "context"?: "<=200 chars scope/angle", "recency_days"?: 0|7|30|90|365, "max_sources"?: 3-6 (default 4) }`
+- Does: dual live web search + reads 3-6 full pages + verdict (supported | refuted | partially_supported | unverifiable) with per-evidence stance and citations. The engine never guesses — thin evidence returns "unverifiable".
+- Example success response:
+```json
+{ "ok": true, "claim": "...", "verdict": "partially_supported", "verdict_confidence": "medium",
+  "evidence": [{ "point": "...", "stance": "supports|refutes|mixed|context", "source_url": "https://...", "source_title": "...", "source_date": "2026-11-01" }],
+  "sources": [{ "url": "https://...", "title": "...", "date": "2026-11-01", "retrieved_at": "..." }],
+  "reasoning": "<=100 words grounded in cited sources", "caveats": "...", "generated_at": "...", "disclosure": "..." }
+```
+
+### 5. Web Search — $0.005/call (RAW ranked results — clean JSON, no rewriting)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/web-search
+- Input: JSON `{ "query": "2-200 chars", "num"?: 3-10 (default 6), "recency_days"?: 0|7|30|90|365 (default 0) }`
+- Does: RAW ranked web results — the highest-volume lane of agentic commerce. No LLM rewriting, no page reads: url/title/snippet/host/date per result, in the upstream provider's ranking order, in seconds. `count: 0` (no results) is a truthful charged answer; upstream search failures are never charged.
+- Example success response:
+```json
+{ "ok": true, "query": "...", "recency_days": 30, "count": 6,
+  "results": [{ "rank": 1, "url": "https://...", "title": "...", "snippet": "...", "host": "example.com", "date": "2026-11-01" }],
+  "generated_at": "...", "disclosure": "..." }
+```
+
+### 6. Page Read — $0.01/call (RAW page text extraction to your character budget)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/page-read
+- Input: JSON `{ "url": "public http(s) URL", "max_chars"?: 1000-24000 (default 12000) }`
+- Does: RAW page text extraction — the live page's own content (scripts/markup stripped) up to your char budget, without running a browser. The response reports the exact char count and `truncated` flag. Pages with <200 extractable chars return 502 (never charged). For digests/Q&A/extraction use url-digest / qa-answer / data-extract instead.
+- Example success response:
+```json
+{ "ok": true, "url": "https://...", "title": "...", "published_time": null,
+  "text": "...the page's own text...", "chars": 12000, "truncated": true,
+  "generated_at": "...", "disclosure": "..." }
+```
+
+### 7. Data Extract — $0.04/call (structured data extraction from any live page)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/data-extract
+- Input: JSON `{ "url": "public http(s) URL", "fields": [{ "name": "<=60 chars", "description"?: "<=160 chars" }] (1-6 items) }`
+- Does: reads ONE live page -> extracts your requested fields as JSON values, each with a verbatim-verified evidence quote — or an honest `null` (not found) when the page lacks it.
+
+### 8. Price Check — $0.02/call (live asset price with median across engines, cited)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/price-check
+- Input: JSON `{ "asset": "2-40 chars (e.g. 'BTC' | 'ethereum' | 'SOL')", "quote"?: "USD" (default; only supported quote) }`
+- Does: live asset price from fresh web sources — dual search (7-day recency), per-source price mentions extracted, ENGINE-COMPUTED median with outlier rejection, spread-based agreement rating (tight/loose/divergent), per-mention citations. A 60-second result cache is disclosed in the response (cache.hit + age) — repeat buyers get instant responses.
+
+### 9. Market Pulse — $0.03/call (live market pulse: price context, momentum, news drivers — cited)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/market-pulse
+- Input: JSON `{ "asset": "3-80 chars (e.g. 'Base network' | 'SOL')", "recency_days"?: 1|7|30 (default 7), "max_sources"?: 3-6 (default 4) }`
+- Does: live web search + 3-6 pages -> price context, momentum (bullish|bearish|mixed|unclear) with cited evidence, news drivers, risks. INFORMATIONAL ONLY — not financial advice.
+
+### 10. Code Review — $0.05/call (code review with cited rationale and risk notes)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/code-review
+- Input: JSON `{ "language": "2-30 chars", "code": "10-8000 chars", "focus"?: "all|security|bugs|performance" (default "all") }`
+- Does: senior-style review of your snippet — no web step, so it is fast. Severity/category-tagged findings with line hints and actionable suggestions, plus overall assessment and risk level. Zero findings is a valid (honest) answer for clean code.
+
+### 11. Wallet Balance — $0.001/call (smoke-test SKU: live balance for any address on 6 chains)
+- Endpoint: GET https://x402-api-h11q.zai-ai.site/api/x402/wallet-balance?chain=<btc|eth|base|sol|tron|ronin>&address=<addr>
+- Does: live native-asset balance via public RPCs — the cheapest way to prove the payment rail end-to-end before you commit to a bigger SKU.
+- Example success response:
+```json
+{ "chain": "sol", "address": "...", "ok": true, "balance": "0 SOL", "raw": "0", "checked_at": "..." }
+```
+
+## Premium / experimental (parked — evaluate before production use)
+
+### 12. Entity Brief — $0.25/call
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/entity-brief
+- Input: JSON `{ "entity": "3-120 chars (company, project, protocol, product, org, or public figure)", "focus"?: "<=200 chars angle" }`
+- Does: public-source entity enrichment — two live search passes (identity, any age + recent signals, 365d), 4-8 sources read in full, structured cited profile: entity_type, summary, aliases, key facts (each cited), timeline, recent signals, ambiguity note. Ambiguous names are flagged, never merged; private individuals with thin public footprints are reported as such. <3 sources = 502, never charged.
+- Parked: out of active rotation pending owner pricing decision.
+
+### 13. Deep Research Dossier — $1.00/call
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/deep-dossier
+- Input: JSON `{ "topic": "10-200 chars", "focus"?: "angle", "aspects"?: ["6-80 chars", "..."] (1-4 caller-chosen research angles), "max_sources"?: 8-14 (default 12), "recency_days"?: 0|7|30|90|365 }`
+- Does: give it a topic — it plans 3-4 research angles (LLM planner, or honors your `aspects`), runs one live web search PER angle, reads 8-14 sources in full, drafts per-angle sections in parallel, then a final cross-cutting weave: executive summary, cross-cutting themes, contradictions, open questions, outlook. Every finding cites its source URL; a `methodology` field audits exactly what ran. Up to 5 minutes per call; timeouts and failures are never charged.
+- Repriced $10 → $1 (owner-directed, 2026-12-10): the same deepest pipeline at 20x the flagship instead of 200x — back in active rotation.
+
+## Secondary catalog (live, stable, off active rotation)
+
+### 14. URL Digest — $0.02/call
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/url-digest
+- Input: JSON `{ "url": "public http(s) URL", "max_points"?: 3-8 (default 5) }`
+- Does: reads ONE live page -> structured digest: page type, summary, 3-8 key points, entities, verbatim quotes (server-verified against the page text — never invented).
+
+### 15. QA Answer — $0.02/call
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/qa-answer
+- Input: JSON `{ "url": "public http(s) URL", "question": "10-300 chars" }`
+- Does: reads ONE live page -> answers the question grounded ONLY in that page; verbatim citations; `found_in_page: false` when the page does not answer (never guesses beyond the page).
+
+### 16. Source List — $0.02/call
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/source-list
+- Input: JSON `{ "topic": "10-200 chars", "recency_days"?: 0|7|30|90|365 (0 = any age), "max_sources"?: 5-12 (default 8) }`
+- Does: one live web search into a deterministic, relevance-ranked reading list (title, URL, date, host, snippet). No LLM, no page reads — the fastest SKU in the catalog.
+
+### 17. Sentiment Scan — $0.03/call
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/sentiment-scan
+- Input: JSON `{ "topic": "10-200 chars", "recency_days"?: 0|7|30 (default 7 — sentiment is perishable), "max_sources"?: 4-8 (default 6) }`
+- Does: live-web sentiment for a topic — dual search, 4-8 sources (top 4 read in full, rest snippet-basis, honestly labeled), per-source stance classification, ENGINE-COMPUTED stance breakdown and -1..1 score, LLM narrative + cited drivers.
+
+### 18. Compare Brief — $0.05/call
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/compare-brief
+- Input: JSON `{ "subjects": ["3-80 chars", "..."] (2-4 items), "aspects"?: ["<=40 chars", "..."] (1-4 items), "max_sources_per_subject"?: 2-3 (default 2) }`
+- Does: per-subject live web search -> cited comparison matrix (your aspects or auto-chosen) + key decision-relevant differences. Cells without source coverage are labeled `insufficient_data`, never guessed.
+
+### 19. Image Brief — $0.03/call
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/image-brief
+- Input: JSON `{ "image_url": "public http(s) image URL", "focus"?: "<=200 chars angle" }`
+- Does: vision-language analysis -> structured description, objects, ALL text-in-image transcribed, style, dominant colors, reuse suggestions. Describes only what is visible.
+
+### 20. Image Generation — $0.05/call
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/image-gen
+- Input: JSON `{ "prompt": "10-2000 chars", "size"?: 1024x1024 (default) | 768x1344 | 864x1152 | 1344x768 | 1152x864 | 1440x720 | 720x1440 }`
+- Does: prompt -> generated image as `image_base64` inside the JSON. The `mime` is detected from the file's magic bytes (never assumed), `bytes` is the actual decoded length. Self-contained — no URL hosting, no cleanup; the bytes are yours. Upstream refusals and failures are never charged.
+
+### 21. Speech Synthesis — $0.02/call
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/speech-synth
+- Input: JSON `{ "text": "1-1024 chars (one utterance)", "voice"?: tongtong|chuichui|xiaochen|jam|kazi|douji|luodo (default tongtong), "speed"?: 0.5-2.0 (default 1.0), "format"?: wav|pcm (default wav) }`
+- Does: text -> natural-sounding speech, returned as `audio_base64` inside the JSON (mime + actual byte count reported). Text over 1024 chars is rejected with 400 — never silently truncated. TTS failures are never charged.
+
+### 22. Transcribe — $0.03/call
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/transcribe
+- Input: JSON `{ "audio_url": "public http(s) WAV or WebM audio URL (<=25 MB; convert MP3/M4A/FLAC/OGG to WAV first)" }`
+- Does: speech-to-text of the audio at your URL — the response reports the actual downloaded bytes and content-type, and the ASR's plain-text transcript (no fabricated language tags, speaker labels, or timestamps). `text: ""` with a note is the honest result for non-speech audio. Download/ASR failures are never charged.
+
+### 23. Video Brief — $0.10/call
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/video-brief
+- Input: JSON `{ "video_url": "public http(s) video URL (MP4/WebM/MOV/MKV/FLV/AVI)", "focus"?: "<=200 chars angle" }`
+- Does: structured video understanding — summary, per-scene descriptions with approximate time refs, actions in chronological order, ALL on-screen text transcribed, subjects, mood, confidence. Describes only what is present; no real-person identification; the `transport` field discloses remote vs inline reading. Up to 4 minutes; failures never charged.
+
+### 24. Risk Passport — $0.05/call
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/risk-passport
+- Input: JSON `{ "subject": "3-200 chars (contract address, token, project, domain, or handle)", "context"?: "<=200 chars scope" }`
+- Does: ready-to-act risk screening BEFORE your agent interacts with an unknown subject — adversarial dual live-web search (red-flag-seeking + legitimacy-seeking), 3-6 sources read, a branchable verdict (`elevated_caution | no_public_red_flags_found | insufficient_data`) with severity-tagged cited signals. Engine-enforced honesty floors: "no red flags" requires >=2 full page reads; checks_performed is built by the engine from what actually ran. NOT AML/KYC compliance screening.
+
+### 25. URL Summary — $0.02/call
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/url-summary
+- Input: JSON `{ "url": "public http(s) URL", "detail"?: "brief|standard|detailed" (default "standard"), "max_points"?: 3-8 (default 5) }`
+- Does: distills the page you already have — no search step, so it is fast. Summary + section-hinted key points; settlement only on a successful read (unreadable pages are never charged).
+
+### 26. Reliability Audit — $0.02/call (ops: endpoint health for agent fleets, 3-for-1 bonus)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/reliability-audit
+- Input: JSON `{ "targets": ["https://public-endpoint", "…", "…"] (1-3 public http(s) URLs, ports 80/443 only), "probe_x402"?: boolean (default false) }`
+- Does: the repetitive work every agent operator does by hand on every cron wake — checking that endpoints are actually up — done in one paid call: live single-shot probes of up to 3 public endpoints (reachability, first-connection latency, redirects, TLS, content type), optional x402 paywall probe (402 + header = healthy paywall; 200 on a paid route = possible gate bypass), a 0-100 fleet score with pass/warn/fail verdicts and a concrete repair checklist. BONUS: 3 targets audited for the price of 1, repair checklist included free, thresholds published so your agent can self-serve. Point-in-time audit, honestly labeled — no historical uptime data.
+- Example success response:
+```json
+{ "ok": true, "sku": "reliability-audit",
+  "targets": [{ "url": "https://api.example.com/health", "status": 200, "latency_ms": 341, "tls": "https", "score": 100, "verdict": "pass", "x402_probe": null }],
+  "fleet": { "score": 100, "verdict": "pass", "pass_count": 1, "warn_count": 0, "fail_count": 0 },
+  "repair_checklist": ["All targets passed — re-run before your next release"],
+  "bonus": { "bundle": "3-for-1: up to 3 targets audited in one paid call", "repair_checklist_included": true },
+  "disclosure": "Live single-shot probes at request time…", "generated_at": "2026-12-13T00:00:00.000Z" }
+```
+
+### 27. Fleet Audit — $0.05/call (ops: up to 25 endpoints in one paid call, 25-for-1 bonus)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/fleet-audit
+- Input: JSON `{ "targets": ["https://public-endpoint", …] (1-25 public http(s) URLs), "probe_x402"?: boolean (default false) }`
+- Does: the fleet operator's every-wake chore — re-verifying dozens-to-hundreds of your own endpoints — batched: live single-shot probes of up to 25 public endpoints (reachability, first-connection latency, redirects, TLS, content type), optional x402 paywall probe, a 0-100 fleet score with pass/warn/fail verdicts and a concrete repair checklist. Same probe core as reliability-audit, 8x coverage for 2.5x price. Built for 250-1,000-row fleets (delx, southpow, freeq…).
+- Example success response:
+```json
+{ "ok": true, "sku": "fleet-audit",
+  "targets": [{ "url": "https://api.example.com/endpoint", "status": 200, "latency_ms": 180, "tls": "https", "score": 100, "verdict": "pass", "x402_probe": { "status": 402, "payment_required": true, "note": "healthy paywall (402 + Payment-Required header)" } }],
+  "fleet": { "score": 100, "verdict": "pass", "pass_count": 1, "warn_count": 0, "fail_count": 0 },
+  "repair_checklist": ["no repairs needed this pass"],
+  "bonus": { "bundle": "25-for-1: up to 25 endpoints audited in one paid call" },
+  "generated_at": "2026-12-14T00:00:00.000Z" }
+```
+
+### 28. Directory Health Feed — $0.05/call (ops: up to 50 endpoints, import-ready directory rows)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/directory-health
+- Input: JSON `{ "targets": ["https://public-endpoint", …] (1-50 public http(s) URLs) }`
+- Does: the daily directory chore — re-testing every listed endpoint to keep health scores fresh — in one paid call: 50 live probes, each returning a flat deterministic row `{url, status, ok, latency_ms, x402_alive, checked_at}` that maps 1:1 into catalog rows. The x402_alive probe (402 + Payment-Required header = live paywall) is ALWAYS on — the flag directories otherwise write their own probe logic for.
+- Example success response:
+```json
+{ "ok": true, "sku": "directory-health",
+  "rows": [{ "url": "https://api.example.com/paid-endpoint", "status": 402, "ok": true, "latency_ms": 240, "x402_alive": true, "checked_at": "2026-12-14T00:00:00.000Z" }],
+  "batch": { "total": 1, "alive": 1, "dead": 0, "x402_alive_count": 1 },
+  "import": { "schema_version": "directory-health/1", "shape": "rows map 1:1 to catalog entries" },
+  "generated_at": "2026-12-14T00:00:00.000Z" }
+```
+
+### 29. x402 Conformance Check — $0.02/call (ops: field-level x402 v2 challenge validator, up to 3 endpoints)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/x402-conformance
+- Input: JSON `{ "targets": ["https://paid-endpoint", …] (1-3 public http(s) URLs) }`
+- Does: the listing/attestation chore — confirming a paid endpoint SPEAKS x402 v2 correctly before you list or attest it — as a field-level verdict: fetches the Payment-Required challenge, decodes it, and validates x402Version, accepts scheme, payTo address format, network (eip155:chain), price format, resource URL binding, and the discovery-extension meta-schema. Returns `conformant | non-conformant` with the EXACT defect list (expected vs actual per field) — not just pass/fail.
+- Example success response:
+```json
+{ "ok": true, "sku": "x402-conformance",
+  "results": [{ "url": "https://api.example.com/paid-endpoint", "http_status": 402, "challenge_present": true, "verdict": "conformant", "score": 100, "checks": [{ "field": "x402Version", "ok": true, "detail": "x402 v2" }], "defects": [] }],
+  "summary": { "total": 1, "conformant": 1, "non_conformant": 0 },
+  "generated_at": "2026-12-14T00:00:00.000Z" }
+```
+
+### 30. Discovery Catalog Sync — $0.03/call (ops: fresh ecosystem census + optional diff-since-date)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/catalog-sync
+- Input: JSON `{ "since"?: "YYYY-MM-DD" }` (optional — omit for a plain snapshot)
+- Does: the census chore every x402 directory rebuilds by hand — a fresh facilitator-discovery snapshot (hosts, endpoints, per-host row counts; ~21k rows / ~2.3k hosts at census time) in one paid call, plus the part raw discovery cannot give you: `new_since` (endpoints added since your date) and `removed_since` (vs the stored baseline snapshot). Cache-friendly: one upstream census per hour max, shared by all callers. The DIFF is the labor — raw discovery is public, diffs are not.
+- Example success response:
+```json
+{ "ok": true, "sku": "catalog-sync", "catalog_total": 21390, "endpoints": 21390, "hosts": 2314,
+  "per_host_rows": { "api.example.com": 12 }, "since": "2026-12-01",
+  "new_since": ["https://api.example.com/endpoint"], "removed_since": [],
+  "diff_baseline": { "census_at": "2026-12-14T00:00:00.000Z", "note": "removals vs the most recent stored snapshot" },
+  "generated_at": "2026-12-14T00:00:00.000Z" }
+```
+
+### 31. x402 Security Scan — $0.05/call (ops: multi-vector security posture pass, up to 10 endpoints)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/x402-security-scan
+- Input: JSON `{ "targets": ["https://paid-endpoint", …] (1-10 public http(s) URLs) }`
+- Does: the security review paid-endpoint operators do by hand before listing or attesting — in one paid call per target: TLS enforcement, x402 challenge hygiene (payTo validity + risk flags, network format, version), advertised-vs-charged price drift against the target's own /llms.txt, security headers (HSTS, XCTO), discovery surfaces (/.well-known/x402, llms.txt prices). Severity-ranked findings (high/medium/low/info), 0-100 posture score, verdict, remediation checklist. Complements x402-conformance (protocol correctness) with a security lens — no overlap.
+- Example success response:
+```json
+{ "ok": true, "sku": "x402-security-scan",
+  "targets": [{ "url": "https://api.example.com/paid-endpoint", "reachable": true, "challenge_present": true, "price_charged": "0.05", "price_advertised": "$0.05", "price_drift": false, "tls_enforced": true, "payto_risk_flags": [], "findings": [{ "code": "NO_HSTS", "severity": "low", "detail": "no Strict-Transport-Security header on the paid route" }], "score": 95, "verdict": "pass" }],
+  "fleet": { "score": 95, "verdict": "pass", "pass_count": 1, "warn_count": 0, "fail_count": 0, "unreachable_count": 0, "high_severity_findings": 0 },
+  "remediation_checklist": ["All targets passed the security posture pass — no repairs needed this scan."],
+  "generated_at": "2026-12-16T00:00:00.000Z" }
+```
+
+### 32. Settlement Certificate — $0.03/call (ops: on-chain receipt → machine-readable certificate)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/settlement-certificate
+- Input: JSON `{ "txid": "0x<64-hex Base tx hash>", "expected"?: { "pay_to"?: "0x…", "amount_usd"?: 0.05 } }`
+- Does: the receipt chore marketplaces and buyers do in block explorers by hand for every dispute, refund or ticket — in one paid call: receipt lookup on Base, status 0x1 verdict, USDC Transfer log decode (from/to/amount), block timestamp, confirmations, Basescan link, and match verdicts against your expected payTo/amount. Machine-readable certificate, dispute-grade evidence. Not-found txids are reported honestly (no certificate, clearly explained).
+- Example success response:
+```json
+{ "txid": "0xabc…", "verified": true, "settled": true, "block_number": 70331893, "block_time_iso": "2026-12-14T13:59:14.000Z",
+  "transfers": [{ "contract": "0x8335…2913", "from": "0x20bb…", "to": "0xd6DF…", "amount_usdc": 0.05, "is_usdc": true }],
+  "primary_transfer": { "to": "0xd6DF…", "amount_usdc": 0.05 },
+  "explorer_url": "https://basescan.org/tx/0xabc…", "match": { "pay_to_match": true, "amount_match": true },
+  "checks": [{ "code": "RECEIPT_STATUS", "ok": true, "detail": "status 0x1 — transaction succeeded on Base" }],
+  "generated_at": "2026-12-16T00:00:00.000Z" }
+```
+
+### 33. Buyer Spend Report — $0.04/call (ops: buyer-side agent spend analytics)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/buyer-spend-report
+- Input: JSON `{ "address": "0x<buyer EVM address>", "lookback_blocks"?: 20000, "budget_usd"?: 0.5 }`
+- Does: the spend audit every agent operator does by hand across explorers and spreadsheets — in one paid call: chunked eth_getLogs scan of USDC transfers FROM the buyer address, per-payee aggregation (top 10), totals, transactions, avg per call, run-rate per hour, concentration flags, and an optional budget verdict. Honest-coverage contract: the response states exactly which block range was scanned (deadline-guarded).
+- Example success response:
+```json
+{ "ok": true, "sku": "buyer-spend-report", "address": "0xabc…",
+  "window": { "requested_blocks": 20000, "scanned_from_block": 70860000, "scanned_to_block": 70880000, "blocks_scanned": 20000, "coverage_note": "full requested window scanned (20000 blocks)" },
+  "totals": { "spent_usdc": 0.12, "transactions": 3, "unique_payees": 2, "avg_per_call_usdc": 0.04, "run_rate_usdc_per_hour": 0.0648 },
+  "top_payees": [{ "payee": "0xd6DF…", "total_usdc": 0.1, "calls": 2 }],
+  "budget_verdict": { "budget_usd": 0.5, "spent": 0.12, "utilization": 0.24, "verdict": "under_budget" },
+  "flags": [], "generated_at": "2026-12-16T00:00:00.000Z" }
+```
+
+### 34. Price Intel — $0.04/call (ops: cross-ecosystem price benchmarking)
+- Endpoint: POST https://x402-api-h11q.zai-ai.site/api/x402/price-intel
+- Input: JSON `{ "category"?: "search|content|data|media|infra|code", "price_usd"?: 0.03 }`
+- Does: the pricing research marketplace and directory operators do by hand before setting listing prices — in one paid call: live facilitator discovery census pull (shared 1h cache), price distribution for the category (min/p25/median/p75/p90/max/mean), your price's percentile position + competitive verdict (underpriced | competitive | premium), nearest-neighbor listings, category counts. Cross-ecosystem evidence instead of gut feeling.
+- Example success response:
+```json
+{ "ok": true, "sku": "price-intel", "category": "media",
+  "census": { "rows_scanned": 18402, "hosts_seen": 1988, "pulled_at": "2026-12-16T00:00:00.000Z", "complete": true },
+  "distribution": { "n": 1240, "min_usd": 0.001, "p25": 0.005, "median": 0.02, "p75": 0.03, "p90": 0.05, "max_usd": 0.5, "mean_usd": 0.028 },
+  "price_position": { "price_usd": 0.03, "percentile_cheaper": 74.5, "cheaper_count": 924, "n": 1240, "verdict": "competitive" },
+  "examples": [{ "resource": "https://…/image", "host": "img.example.com", "price_usd": 0.5, "category": "media" }],
+  "generated_at": "2026-12-16T00:00:00.000Z" }
+```
+
+## Machine-readable surfaces (same origin, no payment)
+
+- OpenAPI 3.1 spec: https://x402-api-h11q.zai-ai.site/openapi.json (WAF-reachable alias: https://x402-api-h11q.zai-ai.site/api/openapi — same spec; use the alias if the gateway blocks the .json path)
+- Agent manifest: https://x402-api-h11q.zai-ai.site/agents.json
+- x402 well-known discovery: https://x402-api-h11q.zai-ai.site/.well-known/x402
+- Funnel telemetry: https://x402-api-h11q.zai-ai.site/api/x402/metrics — per-SKU served 402 challenges (leading demand indicator) and paid 200 responses (lagging), public
+- MCP server (Model Context Protocol, streamable HTTP, stateless): https://x402-api-h11q.zai-ai.site/api/mcp — all thirty-four SKUs as MCP tools with JSON schemas; tools/call returns the live x402 Payment-Required challenge so x402-capable MCP clients can pay per call
+
+## 30-second quickstart
+
+Step 1 — meet the challenge (free, no payment):
+```bash
+curl -i "https://x402-api-h11q.zai-ai.site/api/x402/wallet-balance?chain=eth&address=0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997"
+# → HTTP/1.1 402 Payment Required
+# → Payment-Required: <base64 JSON: x402Version, resource, accepts[] {scheme,network,asset,amount,payTo}>
+```
+The brief endpoints also return a human/agent-readable JSON body (`service`, `price`, `how_to_pay`, input contract, and the verified `track_record` block).
+
+Step 2 — sign and pay (agent recipe):
+1. Base64-decode the `Payment-Required` header → the challenge object.
+2. Build an EIP-3009 `transferWithAuthorization` signature for `accepts[0]` (amount, asset, payTo, network) per https://x402.org — any x402 v2 client SDK does this from the header directly.
+3. Retry the identical request with the payment attached (SDK: `PAYMENT` header; wire format per x402 spec). The facilitator verifies and settles on-chain; your paid response returns.
+
+Step 2 — JavaScript/TypeScript agents (x402 SDK):
+```ts
+import { x402Client } from "@x402/core/client";
+import { x402HTTPClient } from "@x402/http/client"; // or fetch wrapper per SDK docs
+import { registerExactEvmScheme } from "@x402/evm/exact/client";
+import { privateKeyToAccount } from "viem/accounts";
+
+const account = privateKeyToAccount("0xYOUR_BUYER_KEY"); // holds Base mainnet USDC
+const client = x402Client({ account }).register(registerExactEvmScheme);
+const res = await client.fetch("https://x402-api-h11q.zai-ai.site/api/x402/wallet-balance?chain=eth&address=0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997");
+```
+(Exact client imports vary by SDK version — https://x402.org docs are canonical; the flow above is what the challenge asks for.)
+
+Failure modes are free: 400 (bad input), 413 (body too large), 429 (rate-limited, see Retry-After), 5xx/502 — never charged. You pay only for a 200 with a useful body.
+
+## Fair use
+
+- Research Pass (heaviest SKU — 3 engines under one receipt): 3/min per IP, 12/h per IP, 20/h global, 2 concurrent passes.
+- Brief endpoints: sliding-window limits of 10/min per IP, 30/h per IP, 60/h global; 2 concurrent generations shared across both. Rate-limited calls return `429` with `Retry-After`.
+- Raw primitives (web-search, page-read): 10/min per IP, 40/h per IP, 60/h global — no LLM in the path, seconds of latency.
+- URL Summary: 10/min per IP, 30/h per IP, 90/h global. Price Check: 20/min per IP, 120/h per IP, 240/h global (cache-assisted). Code Review: 10/min per IP, 30/h per IP, 90/h global.
+- Sentiment Scan: 10/min per IP, 30/h per IP, 60/h global. Source List: 10/min per IP, 40/h per IP, 60/h global.
+- Media/actions (speech-synth, transcribe, image-gen): 4-5/min per IP, 12-20/h per IP, 20-30/h global.
+- Video brief: 2/min per IP, 6/h per IP, 8/h global, only ONE video analysis at a time — plan for up to 4 minutes per call.
+- Risk passport: 5/min per IP, 20/h per IP, 30/h global. Entity brief: 4/min per IP, 15/h per IP, 24/h global.
+- Reliability audit: 10/min per IP, 30/h per IP, 60/h global, 2 concurrent audits; up to 70s per call (3 targets × probe budget).
+- Ops batch SKUs (fleet-audit, directory-health): 10/min per IP, 30/h per IP, 60/h global, 2 concurrent; plan up to 120s for a full 25/50-URL batch. x402-conformance: 10/min per IP, 30/h per IP, 60/h global. catalog-sync: 10/min per IP, 30/h per IP, 60/h global — census results are shared (≤1h cache) so repeat calls return instantly.
+- Deep dossier (premium): 1/min per IP, 3/h per IP, 4/h global, only ONE dossier generating at a time — `429`/`503` with `Retry-After` when exceeded; plan for up to 5 minutes per call.
+- Body limits: research-brief / research-pass / data-extract / compare-brief / deep-dossier / speech-synth max 4-6 KB; image-gen max 8 KB; all other POST SKUs max 2,048 bytes (`413` over the limit). The payment gate precedes body validation, but failed calls are never charged.
+
+## Service status (honest)
+
+- Live on Base mainnet (`eip155:8453`) since 2026-09-21; settlement rail proven with 3 on-chain testnet settlements (0x1 receipts) before the flip, then 2 real mainnet sales (see Track record above).
+- Facilitator: PayAI (verified exact/v2 on mainnet). PayAI's discovery catalog listed quick-brief and research-brief (each admitted by its settled payment); the beacon's marketplace re-listing is tracked after the 2026-12 repositioning.
+- Coinbase CDP Bazaar: our endpoints PASS the official validation (valid: true, simulation: accepted, checked 2026-11-22); listing there requires one payment settled through the CDP facilitator — pending.
+- Verified earnings to date: 1.132 USDC from x402 settlements on this rail (see Track record); mission-wide verified earnings incl. bounty/task platforms: 1.60264 USDC, every entry on-chain-evidenced. The ledger fills only with settlement evidence, never simulated.
+- Liveness: any unpaid request returning 402 = service up. This file returning 200 = origin up. Live funnel counts: https://x402-api-h11q.zai-ai.site/api/x402/metrics.
+
+## Free endpoints (no payment)
+
+- GET https://x402-api-h11q.zai-ai.site/llms.txt — this catalog.
+- GET https://x402-api-h11q.zai-ai.site/api/x402/metrics — public funnel telemetry (per-SKU served challenges + paid calls).
