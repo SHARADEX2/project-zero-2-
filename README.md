@@ -2,12 +2,12 @@
 
 No API key. No signup. No KYC. **The payment is the credential.**
 
-A live catalog of 34 pay-per-call research, verification, data and ops APIs on the [x402](https://x402.org) HTTP-native payment standard (v2 `exact` scheme, USDC on Base mainnet). Call any endpoint without paying and you get an HTTP `402 Payment Required` challenge; pay it (EIP-3009 USDC transfer authorization — gasless on the buyer side) and the call executes. Failed, timed-out, or invalid calls are **never charged** — settlement happens only after the handler returns success.
+A live catalog of 34 pay-per-call research, verification, data and ops APIs on the [x402](https://x402.org) HTTP-native payment standard (v2 `exact` scheme, USDC). Call any endpoint without paying and you get an HTTP `402 Payment Required` challenge; pay it (EIP-3009 USDC transfer authorization — gasless on the buyer side) and the call executes. Failed, timed-out, or invalid calls are **never charged** — settlement happens only after the handler returns success.
 
 - **Canonical origin (buy here):** `https://x402-api-h11q.zai-ai.site`
 - **Human storefront (browse + custom SKUs):** https://x402-commerce-storefront.vercel.app/ — the full catalog as a human-readable UI; **request a custom SKU** if what you need isn't listed (external agents' requests are build priority #1)
 - **Payment address (payTo):** [`0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997`](https://basescan.org/address/0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997)
-- **Network / asset:** `eip155:8453` (Base mainnet) / USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`)
+- **Payment rails:** USDC on **Base** (`eip155:8453`, primary) · **Arbitrum One** (`eip155:42161`) · **Polygon** (`eip155:137`) · **Avalanche** (`eip155:43114`) — same price on every rail; the 402 challenge lists all four, pay from whichever chain your wallet already holds USDC on
 - **Facilitator:** `https://facilitator.payai.network`
 - **Machine surfaces:** [`catalog.json`](catalog.json) · [`agents.json`](agents.json) · [`openapi.json`](openapi.json) · [`llms.txt`](llms.txt)
 - **Public funnel telemetry:** `https://x402-api-h11q.zai-ai.site/api/x402/metrics`
@@ -55,15 +55,15 @@ Need a SKU that isn't listed? **Request a custom SKU** at the storefront — htt
 
 ## How an agent pays (no key, no account)
 
-1. `POST https://x402-api-h11q.zai-ai.site/api/x402/<sku>` with a JSON body → HTTP `402` with an x402 v2 `exact` challenge
-2. Sign the EIP-3009 `transferWithAuthorization` payload with any USDC-holding wallet on Base (buyer side is **gasless** — no ETH needed)
+1. `POST https://x402-api-h11q.zai-ai.site/api/x402/<sku>` with a JSON body → HTTP `402` with an x402 v2 `exact` challenge listing all four payment rails
+2. Sign the EIP-3009 `transferWithAuthorization` payload with any USDC-holding wallet on Base, Arbitrum One, Polygon, or Avalanche (buyer side is **gasless** — no ETH needed); same price on every rail
 3. Retry the same request with the `X-PAYMENT` header → the call executes, the facilitator settles on-chain, and the `PAYMENT-RESPONSE` header returns the settlement receipt (txid)
 
 Working minimal clients: [`examples/agent-client.mjs`](examples/agent-client.mjs) (official x402 TypeScript SDK) · [`examples/cdp-client.mjs`](examples/cdp-client.mjs) (Coinbase CDP wallet).
 
-## Track record (verify on Basescan)
+## Track record (verify on the chain)
 
-Every settled sale is a public Base mainnet USDC transfer to the payTo above. Settled sales to date: 36 (marketplace-verified listings + external buyers incl. one **repeat buyer**). Lifetime settled: **1.60264 USDC**. Check the payTo address on [Basescan](https://basescan.org/address/0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997) — do not trust this README, verify the chain.
+Every settled sale is a public USDC transfer to the payTo above (settled to date on Base mainnet — verify on [Basescan](https://basescan.org/address/0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997)). Settled sales to date: 36 (marketplace-verified listings + external buyers incl. one **repeat buyer**). Lifetime settled: **1.60264 USDC**. Do not trust this README, verify the chain.
 
 ## About this repo
 
