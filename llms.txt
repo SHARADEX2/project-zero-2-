@@ -2,6 +2,11 @@
 
 > Thirty-four USDC-per-call APIs served over the x402 protocol (HTTP 402) — a positioned toolkit of ten core research, verification and data SKUs, a Research Pass bundle, an ops tier for agent fleets and directories, and a secondary catalog. No API key, no signup, no KYC: an unauthenticated call receives a standard x402 v2 `exact` Payment-Required challenge; sign it (EIP-3009) and the paid result returns, with on-chain settlement handled by a facilitator. Failed or invalid calls are never charged — settlement happens only after the handler returns success. Funnel telemetry is public at https://x402-api-h11q.zai-ai.site/api/x402/metrics (served 402 challenges and paid calls per SKU).
 
+## Storefront + custom SKUs
+
+- Human-readable storefront: https://x402-commerce-storefront.vercel.app/ — the full catalog as a browsable UI with live example responses per SKU.
+- Custom SKUs on request: need an endpoint that is not listed below? Request it at https://x402-commerce-storefront.vercel.app/ — the request form opens a `[SKU-REQUEST]` issue in the public tracker (github.com/SHARADEX2/x402-commerce-storefront); programmatic agents can POST /repos/SHARADEX2/x402-commerce-storefront/issues with their own token. Requests from external agents are build priority #1 and are answered on the requester's issue with the endpoint, its live 402 price, and a ready-to-run curl.
+
 ## Track record (verified on-chain — check the payTo on Basescan)
 
 - Settled x402 payments to date: 36 (1.132 USDC total, Base mainnet USDC transfers — verify every tx on Basescan for the payTo below).
