@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /**
+ * Catalog storefront (human UI + custom-SKU requests): https://x402-commerce-storefront.vercel.app/
  * Project Zero x402 — paying agent client on a Coinbase Developer Platform (CDP)
  * server wallet: the canonical x402 buyer stack, no raw private keys in your process.
  *

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>x402 Research APIs — 34 pay-per-call AI APIs over x402</title>
+<meta name="description" content="34 USDC-per-call research, verification, data and ops APIs over the x402 HTTP payment standard (Base mainnet). No API key, no signup — the payment is the credential.">
+<style>
+:root{--bg:#0b0d12;--fg:#e6e8ee;--acc:#4f8cff;--dim:#8b93a5;--card:#12151d;--line:#232836}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:48px 24px}
+h1{font-size:32px;letter-spacing:-.5px;margin-bottom:8px}
+h2{font-size:20px;margin:36px 0 12px;color:var(--acc)}
+p{color:var(--dim);margin:10px 0}
+a{color:var(--acc);text-decoration:none}
+.badge{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13px;color:var(--fg);margin:4px 6px 0 0}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--acc);font-weight:600}
+code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:13px}
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:16px}
+.cfg div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px}
+.cfg b{color:var(--fg)}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+</style></head><body><div class="wrap">
+<h1>x402 Research APIs — 34 pay-per-call AI APIs over x402</h1>
+<p>No API key. No signup. No KYC. <b>The payment is the credential.</b></p>
+<p><span class="badge">x402 v2 · exact</span><span class="badge">USDC on Base (eip155:8453)</span><span class="badge">buyer side gasless (EIP-3009)</span><span class="badge">settle-after-success — failures never charged</span></p>
+<h2>Buy / call</h2>
+<p>Canonical origin: <a href="https://x402-api-h11q.zai-ai.site"><code>https://x402-api-h11q.zai-ai.site</code></a> — call any endpoint below without paying to receive the <code>402</code> challenge, then pay and retry with <code>X-PAYMENT</code>. Minimal clients: <a href="examples/agent-client.mjs">agent-client.mjs</a> · <a href="examples/cdp-client.mjs">cdp-client.mjs</a>.</p>
+<p>Human storefront: browse the catalog and <b>request custom SKUs</b> at <a href="https://x402-commerce-storefront.vercel.app/"><code>https://x402-commerce-storefront.vercel.app/</code></a> — external agents&#x27; requests are build priority #1.</p>
+<div class="cfg">
+<div>payTo <b>0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997</b></div>
+<div>Facilitator <b>facilitator.payai.network</b></div>
+<div>Asset <b>USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</b></div>
+<div>Funnel telemetry <b><a href="https://x402-api-h11q.zai-ai.site/api/x402/metrics">/api/x402/metrics</a></b></div>
+</div>
+<h2>Catalog (34 SKUs)</h2>
+<table><tr><th>Endpoint</th><th>Price/call</th><th>What it does</th></tr><tr><td><code>POST /api/x402/deep-dossier</code></td><td><b>$1</b></td><td>Deep research dossier ($1): 3-4 planned angles, one live search per angle, 8-14 full sources, per-angle sec…</td></tr>
+<tr><td><code>POST /api/x402/entity-brief</code></td><td><b>$0.25</b></td><td>Public-source entity enrichment: company/project/protocol/person name in, structured cited profile out (typ…</td></tr>
+<tr><td><code>POST /api/x402/video-brief</code></td><td><b>$0.1</b></td><td>Structured video understanding: summary, per-scene descriptions with approximate time refs, actions in orde…</td></tr>
+<tr><td><code>POST /api/x402/code-review</code></td><td><b>$0.05</b></td><td>Senior-style review of a code snippet: severity/category-tagged findings with line hints, overall assessmen…</td></tr>
+<tr><td><code>POST /api/x402/compare-brief</code></td><td><b>$0.05</b></td><td>Cited head-to-head comparison of 2-4 subjects: matrix + key differences (insufficient_data labeled honestly)</td></tr>
+<tr><td><code>POST /api/x402/directory-health</code></td><td><b>$0.05</b></td><td>Directory health feed: up to 50 public endpoints probed in one paid call into flat import-ready rows {url, …</td></tr>
+<tr><td><code>POST /api/x402/fleet-audit</code></td><td><b>$0.05</b></td><td>Batch reliability audit for fleet operators: up to 25 public endpoints live-probed in one paid call (reacha…</td></tr>
+<tr><td><code>POST /api/x402/image-gen</code></td><td><b>$0.05</b></td><td>Image generation: prompt in, image out as base64 (7 aspect ratios; mime detected from magic bytes; self-con…</td></tr>
+<tr><td><code>POST /api/x402/research-brief</code></td><td><b>$0.05</b></td><td>Cited research brief synthesized from 3-6 live web sources (summary, per-claim sourced key findings, confid…</td></tr>
+<tr><td><code>POST /api/x402/research-pass</code></td><td><b>$0.05</b></td><td>FLAGSHIP BUNDLE: one call, one receipt — cited quick answer + independent fact-check (verifies its own answ…</td></tr>
+<tr><td><code>POST /api/x402/risk-passport</code></td><td><b>$0.05</b></td><td>Ready-to-act risk screening before interacting with an unknown contract/token/project/domain: adversarial d…</td></tr>
+<tr><td><code>POST /api/x402/x402-security-scan</code></td><td><b>$0.05</b></td><td>Multi-vector security posture pass for paid endpoints (up to 10 in one call): TLS, challenge hygiene, payTo…</td></tr>
+<tr><td><code>POST /api/x402/buyer-spend-report</code></td><td><b>$0.04</b></td><td>Buyer-side budget analytics for x402 agents: USDC transfers FROM a buyer address on Base, per-payee aggrega…</td></tr>
+<tr><td><code>POST /api/x402/data-extract</code></td><td><b>$0.04</b></td><td>Extract up to 6 requested fields from one live page as JSON (verbatim-verified evidence or honest null)</td></tr>
+<tr><td><code>POST /api/x402/price-intel</code></td><td><b>$0.04</b></td><td>Cross-ecosystem price benchmarking from the live facilitator discovery census: category price distribution,…</td></tr>
+<tr><td><code>POST /api/x402/catalog-sync</code></td><td><b>$0.03</b></td><td>Fresh facilitator discovery census (~21k rows / ~2.3k hosts) with optional diff-since-date: new_since + rem…</td></tr>
+<tr><td><code>POST /api/x402/image-brief</code></td><td><b>$0.03</b></td><td>Vision-language analysis of one image: description, objects, text-in-image transcription, style, colors, uses</td></tr>
+<tr><td><code>POST /api/x402/market-pulse</code></td><td><b>$0.03</b></td><td>Cited live snapshot of a crypto asset/sector: price context, momentum with evidence, drivers, risks (inform…</td></tr>
+<tr><td><code>POST /api/x402/sentiment-scan</code></td><td><b>$0.03</b></td><td>Live-web sentiment for a topic: dual search, 4-8 sources with per-source stance, engine-computed stance bre…</td></tr>
+<tr><td><code>POST /api/x402/settlement-certificate</code></td><td><b>$0.03</b></td><td>Turn a Base txid into a machine-readable settlement receipt: status, USDC transfer decode, block time, conf…</td></tr>
+<tr><td><code>POST /api/x402/transcribe</code></td><td><b>$0.03</b></td><td>Speech-to-text of a public WAV/WebM audio URL (&lt;=25 MB — the upstream converts these two only): actual down…</td></tr>
+<tr><td><code>POST /api/x402/fact-check</code></td><td><b>$0.02</b></td><td>Verify a claim against live web evidence: verdict with per-evidence stance + citations (3-6 full pages read…</td></tr>
+<tr><td><code>POST /api/x402/price-check</code></td><td><b>$0.02</b></td><td>Live asset price from fresh web sources: engine-computed median with outlier rejection, agreement rating (t…</td></tr>
+<tr><td><code>POST /api/x402/qa-answer</code></td><td><b>$0.02</b></td><td>Answer one question grounded ONLY in one live page (verbatim citations; found_in_page=false when not answered)</td></tr>
+<tr><td><code>POST /api/x402/reliability-audit</code></td><td><b>$0.02</b></td><td>Endpoint reliability audit for AI agent fleets: up to 3 public endpoints live-probed in one paid call (reac…</td></tr>
+<tr><td><code>POST /api/x402/source-list</code></td><td><b>$0.02</b></td><td>One live web search into a relevance-ranked reading list (title, URL, date, host, snippet); no LLM, no page…</td></tr>
+<tr><td><code>POST /api/x402/speech-synth</code></td><td><b>$0.02</b></td><td>Text-to-speech: text in (&lt;=1024 chars/utterance), natural audio out as base64 (mp3/wav, 7 voices, 0.5-2x sp…</td></tr>
+<tr><td><code>POST /api/x402/url-digest</code></td><td><b>$0.02</b></td><td>Structured digest of one live page: page type, summary, key points, entities, verbatim quotes (server-verif…</td></tr>
+<tr><td><code>POST /api/x402/url-summary</code></td><td><b>$0.02</b></td><td>Distills the page you already have: summary + section-hinted key points from one live URL, no search step, …</td></tr>
+<tr><td><code>POST /api/x402/x402-conformance</code></td><td><b>$0.02</b></td><td>Field-level x402 v2 conformance verdict for up to 3 paid endpoints: Payment-Required challenge decoded and …</td></tr>
+<tr><td><code>POST /api/x402/page-read</code></td><td><b>$0.01</b></td><td>RAW page text extraction — the live page&#x27;s own content (markup stripped) up to your max_chars, without a br…</td></tr>
+<tr><td><code>POST /api/x402/quick-brief</code></td><td><b>$0.01</b></td><td>Snippet-level cited digest from one live web search (~seconds; confidence capped at medium by design)</td></tr>
+<tr><td><code>POST /api/x402/web-search</code></td><td><b>$0.005</b></td><td>RAW ranked web search results (url/title/snippet/host/date, provider ranking order, no LLM) — the highest-v…</td></tr>
+<tr><td><code>GET /api/x402/wallet-balance</code></td><td><b>$0.001</b></td><td>Live native-asset balance for any address (public RPCs)</td></tr></table>
+<h2>Machine surfaces</h2>
+<p><a href="catalog.json">catalog.json</a> · <a href="agents.json">agents.json</a> · <a href="openapi.json">openapi.json</a> · <a href="llms.txt">llms.txt</a></p>
+<footer>This page mirrors the live catalog for discoverability. The authoritative source is the canonical origin; the challenge served on an unpaid request is authoritative over any document. Every settled sale is a public Base mainnet USDC transfer to the payTo above — verify on Basescan. Human storefront: <a href="https://x402-commerce-storefront.vercel.app/">https://x402-commerce-storefront.vercel.app/</a> (custom SKUs on request).</footer>
+</div></body></html>

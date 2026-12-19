@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /**
+ * Catalog storefront (human UI + custom-SKU requests): https://x402-commerce-storefront.vercel.app/
  * Project Zero x402 — minimal paying agent client (official TypeScript SDK).
  *
  * Install:  npm install @x402/fetch @x402/evm viem
