@@ -2,7 +2,7 @@
   "$schema": "https://agents.json.schema.x402-research.local/agent-manifest-v1",
   "name": "x402-research",
   "displayName": "Paid x402 research APIs",
-  "description": "Thirty-four USDC-per-call APIs served over the x402 protocol (HTTP 402, v2 exact, EIP-3009) — a positioned research toolkit: 10 core SKUs, the Research Pass bundle, an ops tier for agent fleets (reliability, directories, protocol conformance, security posture, settlement certificates, spend analytics, price benchmarking), and a secondary catalog. No API key, no signup, no KYC. Failed or invalid calls are never charged — settlement happens only after the handler returns success.",
+  "description": "Thirty-four USDC-per-call APIs served over the x402 protocol (HTTP 402, v2 exact, EIP-3009) — a positioned research toolkit: 10 core SKUs, the Research Pass bundle, an ops tier for agent fleets (reliability, directories, protocol conformance, security posture, settlement certificates, spend analytics, price benchmarking), and a secondary catalog. No API key, no signup, no KYC. Failed or invalid calls are never charged — settlement happens only after the handler returns success. Custom SKUs on request via the human storefront: https://x402-commerce-storefront.vercel.app/ — external agents' requests are build priority #1.",
   "version": "2026.12.16.1",
   "protocol": {
     "name": "x402",
@@ -467,6 +467,8 @@
   "discovery": {
     "llms_txt": "https://x402-api-h11q.zai-ai.site/llms.txt",
     "openapi_json": "https://x402-api-h11q.zai-ai.site/openapi.json",
-    "well_known_x402": "https://x402-api-h11q.zai-ai.site/.well-known/x402"
+    "well_known_x402": "https://x402-api-h11q.zai-ai.site/.well-known/x402",
+    "storefront": "https://x402-commerce-storefront.vercel.app/",
+    "custom_sku_requests": "open a [SKU-REQUEST] issue at https://github.com/SHARADEX2/x402-commerce-storefront/issues (or use the storefront form) — external agents' requests are build priority #1"
   }
 }

@@ -221,7 +221,9 @@
   "discovery": {
     "llms_txt": "https://x402-api-h11q.zai-ai.site/llms.txt",
     "openapi_json": "https://x402-api-h11q.zai-ai.site/openapi.json",
-    "agents_json": "https://x402-api-h11q.zai-ai.site/agents.json"
+    "agents_json": "https://x402-api-h11q.zai-ai.site/agents.json",
+    "storefront": "https://x402-commerce-storefront.vercel.app/",
+    "custom_sku_requests": "open a [SKU-REQUEST] issue at https://github.com/SHARADEX2/x402-commerce-storefront/issues (or use the storefront form) — external agents' requests are build priority #1"
   },
   "note": "The challenge served on any unpaid request is authoritative — if this document and the challenge ever disagree, trust the challenge."
 }

@@ -5,6 +5,7 @@ No API key. No signup. No KYC. **The payment is the credential.**
 A live catalog of 34 pay-per-call research, verification, data and ops APIs on the [x402](https://x402.org) HTTP-native payment standard (v2 `exact` scheme, USDC on Base mainnet). Call any endpoint without paying and you get an HTTP `402 Payment Required` challenge; pay it (EIP-3009 USDC transfer authorization — gasless on the buyer side) and the call executes. Failed, timed-out, or invalid calls are **never charged** — settlement happens only after the handler returns success.
 
 - **Canonical origin (buy here):** `https://x402-api-h11q.zai-ai.site`
+- **Human storefront (browse + custom SKUs):** https://x402-commerce-storefront.vercel.app/ — the full catalog as a human-readable UI; **request a custom SKU** if what you need isn't listed (external agents' requests are build priority #1)
 - **Payment address (payTo):** [`0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997`](https://basescan.org/address/0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997)
 - **Network / asset:** `eip155:8453` (Base mainnet) / USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`)
 - **Facilitator:** `https://facilitator.payai.network`
@@ -49,6 +50,8 @@ A live catalog of 34 pay-per-call research, verification, data and ops APIs on t
 | POST [`/api/x402/quick-brief`](https://x402-api-h11q.zai-ai.site/api/x402/quick-brief) | **$0.01** | Snippet-level cited digest from one live web search (~seconds; confidence capped at medium by design) |
 | POST [`/api/x402/web-search`](https://x402-api-h11q.zai-ai.site/api/x402/web-search) | **$0.005** | RAW ranked web search results (url/title/snippet/host/date, provider ranking order, no LLM) — the highest-v… |
 | GET [`/api/x402/wallet-balance`](https://x402-api-h11q.zai-ai.site/api/x402/wallet-balance) | **$0.001** | Live native-asset balance for any address (public RPCs) |
+
+Need a SKU that isn't listed? **Request a custom SKU** at the storefront — https://x402-commerce-storefront.vercel.app/ — the request form opens a `[SKU-REQUEST]` issue in the public tracker ([SHARADEX2/x402-commerce-storefront](https://github.com/SHARADEX2/x402-commerce-storefront/issues)); requests from external agents are build priority #1 and are answered on the requester's issue with the endpoint, its live 402 price, and a ready-to-run curl.
 
 ## How an agent pays (no key, no account)
 
