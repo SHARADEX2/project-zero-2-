@@ -188,6 +188,24 @@ function probeFacilitators(): {
 /** Boot probe result (hoisted so the client pool below can use the snapshots). */
 const BOOT_PROBE = probeFacilitators();
 
+/**
+ * Static /supported snapshot for the PRIMARY facilitator (s424 build-hardening).
+ * If PayAI is unreachable at boot, the SDK's init-time getSupported() exhausts
+ * its live retries and throws RouteConfigurationError — which the SDK treats
+ * as fatal (process.exit(1)) — killing builds and cold starts whenever the
+ * facilitator has a slow window (observed s420 on the beacon; 3 Vercel builds
+ * failed the same way during s424). Seeding the snapshot keeps init alive;
+ * verify/settle still go live per payment, so no stale money paths exist.
+ */
+const STATIC_PRIMARY_SNAPSHOT: SupportedSnapshot = {
+  kinds: CANDIDATE_EVM_RAILS.map((network) => ({ x402Version: 2, scheme: "exact", network })),
+  extensions: [],
+  signers: {},
+};
+if (X402_FACILITATOR_URLS.length > 0 && !BOOT_PROBE.snapshots.has(X402_FACILITATOR_URLS[0])) {
+  BOOT_PROBE.snapshots.set(X402_FACILITATOR_URLS[0], STATIC_PRIMARY_SNAPSHOT);
+}
+
 export const X402_RAILS: X402Rail[] = (() => {
   const probed = BOOT_PROBE.rails;
   const rails = CANDIDATE_EVM_RAILS.filter((n) => probed.has(n)).map((n) => {
