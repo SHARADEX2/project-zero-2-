@@ -1,0 +1,249 @@
+{
+ "x402Version": 2,
+ "description": "This origin serves x402 pay-per-call APIs. Unpaid calls receive HTTP 402 with a live payment challenge; paid calls run the engine and settle only on success.",
+ "payTo": "0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997",
+ "facilitators": [
+  "https://facilitator.payai.network",
+  "https://facilitator.goplausible.xyz"
+ ],
+ "rails": [
+  {
+   "network": "eip155:8453",
+   "label": "Base",
+   "asset": "USDC"
+  },
+  {
+   "network": "eip155:42161",
+   "label": "Arbitrum One",
+   "asset": "USDC"
+  },
+  {
+   "network": "eip155:137",
+   "label": "Polygon",
+   "asset": "USDC"
+  },
+  {
+   "network": "eip155:43114",
+   "label": "Avalanche",
+   "asset": "USDC"
+  }
+ ],
+ "resources": [
+  {
+   "path": "/api/x402/buyer-spend-report",
+   "method": "POST",
+   "price": "$0.04",
+   "tier": "always-on"
+  },
+  {
+   "path": "/api/x402/catalog-sync",
+   "method": "POST",
+   "price": "$0.03",
+   "tier": "always-on"
+  },
+  {
+   "path": "/api/x402/code-review",
+   "method": "POST",
+   "price": "$0.05",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/compare",
+   "method": "POST",
+   "price": "$0.05",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/compare-brief",
+   "method": "POST",
+   "price": "$0.05",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/data-extract",
+   "method": "POST",
+   "price": "$0.04",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/deep-dossier",
+   "method": "POST",
+   "price": "$1.00",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/directory-health",
+   "method": "POST",
+   "price": "$0.05",
+   "tier": "always-on"
+  },
+  {
+   "path": "/api/x402/entity-brief",
+   "method": "POST",
+   "price": "$0.25",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/fact-check",
+   "method": "POST",
+   "price": "$0.02",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/fleet-audit",
+   "method": "POST",
+   "price": "$0.05",
+   "tier": "always-on"
+  },
+  {
+   "path": "/api/x402/image-brief",
+   "method": "POST",
+   "price": "$0.03",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/image-gen",
+   "method": "POST",
+   "price": "$0.05",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/market-pulse",
+   "method": "POST",
+   "price": "$0.03",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/page-read",
+   "method": "POST",
+   "price": "$0.01",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/price-check",
+   "method": "POST",
+   "price": "$0.02",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/price-intel",
+   "method": "POST",
+   "price": "$0.04",
+   "tier": "always-on"
+  },
+  {
+   "path": "/api/x402/qa-answer",
+   "method": "POST",
+   "price": "$0.02",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/quick-brief",
+   "method": "POST",
+   "price": "$0.01",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/reliability-audit",
+   "method": "POST",
+   "price": "$0.02",
+   "tier": "always-on"
+  },
+  {
+   "path": "/api/x402/research-brief",
+   "method": "POST",
+   "price": "$0.05",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/research-pass",
+   "method": "POST",
+   "price": "$0.05",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/risk-passport",
+   "method": "POST",
+   "price": "$0.05",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/sentiment-scan",
+   "method": "POST",
+   "price": "$0.03",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/settlement-certificate",
+   "method": "POST",
+   "price": "$0.03",
+   "tier": "always-on"
+  },
+  {
+   "path": "/api/x402/source-list",
+   "method": "POST",
+   "price": "$0.02",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/speech-synth",
+   "method": "POST",
+   "price": "$0.02",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/transcribe",
+   "method": "POST",
+   "price": "$0.03",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/url-digest",
+   "method": "POST",
+   "price": "$0.02",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/url-summary",
+   "method": "POST",
+   "price": "$0.02",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/video-brief",
+   "method": "POST",
+   "price": "$0.10",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/wallet-balance",
+   "method": "GET",
+   "price": "$0.001",
+   "tier": "always-on"
+  },
+  {
+   "path": "/api/x402/web-search",
+   "method": "POST",
+   "price": "$0.005",
+   "tier": "ai-plane"
+  },
+  {
+   "path": "/api/x402/x402-conformance",
+   "method": "POST",
+   "price": "$0.02",
+   "tier": "always-on"
+  },
+  {
+   "path": "/api/x402/x402-security-scan",
+   "method": "POST",
+   "price": "$0.05",
+   "tier": "always-on"
+  }
+ ],
+ "discovery": {
+  "llms_txt": "https://x402-api.vercel.app/llms.txt",
+  "openapi": "https://x402-api.vercel.app/openapi.json",
+  "agents": "https://x402-api.vercel.app/agents.json"
+ },
+ "storefront": "https://x402-commerce-storefront.vercel.app/"
+}

@@ -1,0 +1,184 @@
+# x402 API — always-on pay-per-call endpoints
+
+> Base URL: https://x402-api.vercel.app
+> Payment: x402 v2 exact (HTTP 402, USDC per call, buyer side gasless) on Base / Arbitrum One / Polygon / Avalanche.
+> Machine surfaces: /openapi.json, /agents.json, /.well-known/x402, /api/x402/metrics
+> Human storefront: https://x402-commerce-storefront.vercel.app/ — custom SKU requests: open an issue there.
+> Honesty: settlement happens only after a successful engine result — failed calls are never charged.
+
+## Endpoints
+
+### buyer-spend-report — $0.04 [always-on engine]
+- Endpoint: POST /api/x402/buyer-spend-report
+- Service: Buyer Spend Report — Buyer-side budget analytics for x402 agents: scan USDC transfers FROM a buyer address on Base, per-payee aggregation, run-rate, concentration flags and a budget verdict — the spend audit agent operators do by hand, $0.04/call
+- Description: Buyer Spend Report — Buyer-side budget analytics for x402 agents: scan USDC transfers FROM a buyer address on Base, per-payee aggregation,
+
+### catalog-sync — $0.03 [always-on engine]
+- Endpoint: POST /api/x402/catalog-sync
+- Service: Discovery Catalog Sync — Fresh facilitator discovery census with optional diff-since-date (new/removed endpoints) in one paid call, $0.03/call
+- Description: Discovery Catalog Sync — Fresh facilitator discovery census with optional diff-since-date (new/removed endpoints) in one paid call,
+
+### code-review — $0.05 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/code-review
+- Service: Code review with cited rationale and risk notes — paste code, get a senior-style review
+- Description: Code review with cited rationale and risk notes — paste code, get a senior-style review
+
+### compare — $0.05 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/compare
+- Service: Compare Options API
+- Description: Compare Options API
+
+### compare-brief — $0.05 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/compare-brief
+- Service: Compare Brief API
+- Description: Compare Brief API
+
+### data-extract — $0.04 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/data-extract
+- Service: Structured data extraction from any live page — named fields with verified evidence quotes
+- Description: Structured data extraction from any live page — named fields with verified evidence quotes
+
+### deep-dossier — $1.00 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/deep-dossier
+- Service: Deep Research Dossier API — multi-angle cited deep research, $1 per call
+- Description: Deep Research Dossier API — multi-angle cited deep research, $1 per call
+
+### directory-health — $0.05 [always-on engine]
+- Endpoint: POST /api/x402/directory-health
+- Service: Directory Health Feed — Batch health probe of up to 50 x402 endpoints with import-ready directory rows (status, latency, x402_alive), $0.05/call
+- Description: Directory Health Feed — Batch health probe of up to 50 x402 endpoints with import-ready directory rows (status, latency, x402_alive),
+
+### entity-brief — $0.25 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/entity-brief
+- Service: Entity Brief API
+- Description: Entity Brief API
+
+### fact-check — $0.02 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/fact-check
+- Service: Claim verification with per-evidence stance and citations — never guesses
+- Description: Claim verification with per-evidence stance and citations — never guesses
+
+### fleet-audit — $0.05 [always-on engine]
+- Endpoint: POST /api/x402/fleet-audit
+- Service: Fleet Audit — Batch reliability audit for agent fleets: up to 25 endpoints checked in one paid call (reachability, latency, redirects, TLS, optional x402 probe, fleet score + repair checklist), $0.05/call
+- Description: Fleet Audit — Batch reliability audit for agent fleets: up to 25 endpoints checked in one paid call (reachability, latency, redirects, TLS,
+
+### image-brief — $0.03 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/image-brief
+- Service: Image Brief API
+- Description: Image Brief API
+
+### image-gen — $0.05 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/image-gen
+- Service: Image Generation API
+- Description: Image Generation API
+
+### market-pulse — $0.03 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/market-pulse
+- Service: Live market pulse: price context, momentum and news drivers for any asset, cited
+- Description: Live market pulse: price context, momentum and news drivers for any asset, cited
+
+### page-read — $0.01 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/page-read
+- Service: RAW page text extraction — read any URL to your character budget, $0.01 per call
+- Description: RAW page text extraction — read any URL to your character budget, $0.01 per call
+
+### price-check — $0.02 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/price-check
+- Service: Live crypto asset price with median across engines, cited — BTC ETH SOL any token
+- Description: Live crypto asset price with median across engines, cited — BTC ETH SOL any token
+
+### price-intel — $0.04 [always-on engine]
+- Endpoint: POST /api/x402/price-intel
+- Service: Price Intel — Cross-ecosystem price benchmarking from the live facilitator discovery census: category price distribution (min/p25/median/p75/p90/max), your price's percentile position + competitive verdict, example listings — set listing prices with evidence, $0.04/call
+- Description: Price Intel — Cross-ecosystem price benchmarking from the live facilitator discovery census: category price distribution
+
+### qa-answer — $0.02 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/qa-answer
+- Service: QA Answer API
+- Description: QA Answer API
+
+### quick-brief — $0.01 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/quick-brief
+- Service: Cited quick answer from one live web search — in seconds, $0.01 per call
+- Description: Cited quick answer from one live web search — in seconds, $0.01 per call
+
+### reliability-audit — $0.02 [always-on engine]
+- Endpoint: POST /api/x402/reliability-audit
+- Service: Reliability audit for AI agent fleets — up to 3 endpoints checked in one paid call, $0.02 (3-for-1 bonus)
+- Description: Reliability audit for AI agent fleets — up to 3 endpoints checked in one paid call, $0.02 (3-for-1 bonus)
+
+### research-brief — $0.05 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/research-brief
+- Service: Cited research brief from 3-6 live sources, per-claim citations, $0.05 per call
+- Description: Cited research brief from 3-6 live sources, per-claim citations, $0.05 per call
+
+### research-pass — $0.05 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/research-pass
+- Service: Research Pass: cited answer + independent fact-check + full source list in one call
+- Description: Research Pass: cited answer + independent fact-check + full source list in one call
+
+### risk-passport — $0.05 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/risk-passport
+- Service: Risk Passport API
+- Description: Risk Passport API
+
+### sentiment-scan — $0.03 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/sentiment-scan
+- Service: Sentiment Scan API
+- Description: Sentiment Scan API
+
+### settlement-certificate — $0.03 [always-on engine]
+- Endpoint: POST /api/x402/settlement-certificate
+- Service: Settlement Certificate — Turn a Base txid into a machine-readable x402 settlement receipt: status, USDC transfer decode (from/to/amount), block time, confirmations, Basescan link, match verdicts against an expected payTo/amount — dispute and refund evidence in one paid call, $0.03/call
+- Description: Settlement Certificate — Turn a Base txid into a machine-readable x402 settlement receipt: status, USDC transfer decode (from/to/amount),
+
+### source-list — $0.02 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/source-list
+- Service: Source List API
+- Description: Source List API
+
+### speech-synth — $0.02 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/speech-synth
+- Service: Speech Synthesis API
+- Description: Speech Synthesis API
+
+### transcribe — $0.03 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/transcribe
+- Service: Transcribe API
+- Description: Transcribe API
+
+### url-digest — $0.02 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/url-digest
+- Service: URL Digest API
+- Description: URL Digest API
+
+### url-summary — $0.02 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/url-summary
+- Service: URL Summary API
+- Description: URL Summary API
+
+### video-brief — $0.10 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/video-brief
+- Service: Video Brief API
+- Description: Video Brief API
+
+### wallet-balance — $0.001 [always-on engine]
+- Endpoint: GET /api/x402/wallet-balance
+- Service: Live wallet balance check for any address on BTC ETH BASE SOL TRON RONIN
+- Description: Live wallet balance check for any address on BTC ETH BASE SOL TRON RONIN
+
+### web-search — $0.005 [challenge plane (engine at primary origin until activation)]
+- Endpoint: POST /api/x402/web-search
+- Service: RAW ranked web search results API — clean JSON, no rewriting, $0.005 per call
+- Description: RAW ranked web search results API — clean JSON, no rewriting, $0.005 per call
+
+### x402-conformance — $0.02 [always-on engine]
+- Endpoint: POST /api/x402/x402-conformance
+- Service: x402 Conformance Check — Field-level x402 v2 conformance verdict for up to 3 paid endpoints (challenge shape, scheme, payTo, network, price, resource binding), $0.02/call
+- Description: x402 Conformance Check — Field-level x402 v2 conformance verdict for up to 3 paid endpoints (challenge shape, scheme, payTo, network,
+
+### x402-security-scan — $0.05 [always-on engine]
+- Endpoint: POST /api/x402/x402-security-scan
+- Service: x402 Security Scan — Multi-vector security posture pass for paid endpoints: TLS enforcement, x402 challenge hygiene (payTo validity, network format, version), advertised-vs-charged price drift, security headers, discovery surfaces — severity-ranked findings, posture score, remediation checklist, $0.05/call
+- Description: x402 Security Scan — Multi-vector security posture pass for paid endpoints: TLS enforcement, x402 challenge hygiene (payTo validity,
