@@ -7,7 +7,7 @@
  },
  "servers": [
   {
-   "url": "https://x402-api.vercel.app"
+   "url": "https://x402-api-psi.vercel.app"
   }
  ],
  "paths": {
