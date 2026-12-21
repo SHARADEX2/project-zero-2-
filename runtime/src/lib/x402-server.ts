@@ -345,7 +345,7 @@ export const X402_PRICEINTEL_PRICE = process.env.X402_PRICEINTEL_PRICE ?? "$0.04
  */
 export const X402_PUBLIC_BASE = (
   process.env.X402_PUBLIC_BASE ??
-  "https://x402-api.vercel.app"
+  "https://x402-api-psi.vercel.app"
 ).replace(/\/+$/, "");
 
 /**
