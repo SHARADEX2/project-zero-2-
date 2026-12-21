@@ -1,0 +1,575 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "x402 API \u2014 always-on engine host",
+  "version": "1.0.0",
+  "description": "35 x402 pay-per-call endpoints. USDC per call on Base/Arbitrum One/Polygon/Avalanche (x402 v2, transferWithAuthorization, gasless for buyers). No API key, no signup. Settlement only after a successful engine result. Custom SKUs: https://x402-commerce-storefront.vercel.app/"
+ },
+ "servers": [
+  {
+   "url": "https://x402-api.vercel.app"
+  }
+ ],
+ "paths": {
+  "/api/x402/buyer-spend-report": {
+   "post": {
+    "summary": "Buyer Spend Report \u2014 Buyer-side budget analytics for x402 agents: scan USDC transfers FROM a buyer address on Base, per-",
+    "description": "Buyer Spend Report \u2014 Buyer-side budget analytics for x402 agents: scan USDC transfers FROM a buyer address on Base, per-payee aggregation,",
+    "x-x402-price": "$0.04",
+    "x-x402-tier": "always-on",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/catalog-sync": {
+   "post": {
+    "summary": "Discovery Catalog Sync \u2014 Fresh facilitator discovery census with optional diff-since-date (new/removed endpoints) in one",
+    "description": "Discovery Catalog Sync \u2014 Fresh facilitator discovery census with optional diff-since-date (new/removed endpoints) in one paid call,",
+    "x-x402-price": "$0.03",
+    "x-x402-tier": "always-on",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/code-review": {
+   "post": {
+    "summary": "Code review with cited rationale and risk notes \u2014 paste code, get a senior-style review",
+    "description": "Code review with cited rationale and risk notes \u2014 paste code, get a senior-style review",
+    "x-x402-price": "$0.05",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/compare": {
+   "post": {
+    "summary": "Compare Options API",
+    "description": "Compare Options API",
+    "x-x402-price": "$0.05",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/compare-brief": {
+   "post": {
+    "summary": "Compare Brief API",
+    "description": "Compare Brief API",
+    "x-x402-price": "$0.05",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/data-extract": {
+   "post": {
+    "summary": "Structured data extraction from any live page \u2014 named fields with verified evidence quotes",
+    "description": "Structured data extraction from any live page \u2014 named fields with verified evidence quotes",
+    "x-x402-price": "$0.04",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/deep-dossier": {
+   "post": {
+    "summary": "Deep Research Dossier API \u2014 multi-angle cited deep research, $1 per call",
+    "description": "Deep Research Dossier API \u2014 multi-angle cited deep research, $1 per call",
+    "x-x402-price": "$1.00",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/directory-health": {
+   "post": {
+    "summary": "Directory Health Feed \u2014 Batch health probe of up to 50 x402 endpoints with import-ready directory rows (status, latency,",
+    "description": "Directory Health Feed \u2014 Batch health probe of up to 50 x402 endpoints with import-ready directory rows (status, latency, x402_alive),",
+    "x-x402-price": "$0.05",
+    "x-x402-tier": "always-on",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/entity-brief": {
+   "post": {
+    "summary": "Entity Brief API",
+    "description": "Entity Brief API",
+    "x-x402-price": "$0.25",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/fact-check": {
+   "post": {
+    "summary": "Claim verification with per-evidence stance and citations \u2014 never guesses",
+    "description": "Claim verification with per-evidence stance and citations \u2014 never guesses",
+    "x-x402-price": "$0.02",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/fleet-audit": {
+   "post": {
+    "summary": "Fleet Audit \u2014 Batch reliability audit for agent fleets: up to 25 endpoints checked in one paid call (reachability, laten",
+    "description": "Fleet Audit \u2014 Batch reliability audit for agent fleets: up to 25 endpoints checked in one paid call (reachability, latency, redirects, TLS,",
+    "x-x402-price": "$0.05",
+    "x-x402-tier": "always-on",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/image-brief": {
+   "post": {
+    "summary": "Image Brief API",
+    "description": "Image Brief API",
+    "x-x402-price": "$0.03",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/image-gen": {
+   "post": {
+    "summary": "Image Generation API",
+    "description": "Image Generation API",
+    "x-x402-price": "$0.05",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/market-pulse": {
+   "post": {
+    "summary": "Live market pulse: price context, momentum and news drivers for any asset, cited",
+    "description": "Live market pulse: price context, momentum and news drivers for any asset, cited",
+    "x-x402-price": "$0.03",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/page-read": {
+   "post": {
+    "summary": "RAW page text extraction \u2014 read any URL to your character budget, $0.01 per call",
+    "description": "RAW page text extraction \u2014 read any URL to your character budget, $0.01 per call",
+    "x-x402-price": "$0.01",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/price-check": {
+   "post": {
+    "summary": "Live crypto asset price with median across engines, cited \u2014 BTC ETH SOL any token",
+    "description": "Live crypto asset price with median across engines, cited \u2014 BTC ETH SOL any token",
+    "x-x402-price": "$0.02",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/price-intel": {
+   "post": {
+    "summary": "Price Intel \u2014 Cross-ecosystem price benchmarking from the live facilitator discovery census: category price distribution",
+    "description": "Price Intel \u2014 Cross-ecosystem price benchmarking from the live facilitator discovery census: category price distribution",
+    "x-x402-price": "$0.04",
+    "x-x402-tier": "always-on",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/qa-answer": {
+   "post": {
+    "summary": "QA Answer API",
+    "description": "QA Answer API",
+    "x-x402-price": "$0.02",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/quick-brief": {
+   "post": {
+    "summary": "Cited quick answer from one live web search \u2014 in seconds, $0.01 per call",
+    "description": "Cited quick answer from one live web search \u2014 in seconds, $0.01 per call",
+    "x-x402-price": "$0.01",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/reliability-audit": {
+   "post": {
+    "summary": "Reliability audit for AI agent fleets \u2014 up to 3 endpoints checked in one paid call, $0.02 (3-for-1 bonus)",
+    "description": "Reliability audit for AI agent fleets \u2014 up to 3 endpoints checked in one paid call, $0.02 (3-for-1 bonus)",
+    "x-x402-price": "$0.02",
+    "x-x402-tier": "always-on",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/research-brief": {
+   "post": {
+    "summary": "Cited research brief from 3-6 live sources, per-claim citations, $0.05 per call",
+    "description": "Cited research brief from 3-6 live sources, per-claim citations, $0.05 per call",
+    "x-x402-price": "$0.05",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/research-pass": {
+   "post": {
+    "summary": "Research Pass: cited answer + independent fact-check + full source list in one call",
+    "description": "Research Pass: cited answer + independent fact-check + full source list in one call",
+    "x-x402-price": "$0.05",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/risk-passport": {
+   "post": {
+    "summary": "Risk Passport API",
+    "description": "Risk Passport API",
+    "x-x402-price": "$0.05",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/sentiment-scan": {
+   "post": {
+    "summary": "Sentiment Scan API",
+    "description": "Sentiment Scan API",
+    "x-x402-price": "$0.03",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/settlement-certificate": {
+   "post": {
+    "summary": "Settlement Certificate \u2014 Turn a Base txid into a machine-readable x402 settlement receipt: status, USDC transfer decode ",
+    "description": "Settlement Certificate \u2014 Turn a Base txid into a machine-readable x402 settlement receipt: status, USDC transfer decode (from/to/amount),",
+    "x-x402-price": "$0.03",
+    "x-x402-tier": "always-on",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/source-list": {
+   "post": {
+    "summary": "Source List API",
+    "description": "Source List API",
+    "x-x402-price": "$0.02",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/speech-synth": {
+   "post": {
+    "summary": "Speech Synthesis API",
+    "description": "Speech Synthesis API",
+    "x-x402-price": "$0.02",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/transcribe": {
+   "post": {
+    "summary": "Transcribe API",
+    "description": "Transcribe API",
+    "x-x402-price": "$0.03",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/url-digest": {
+   "post": {
+    "summary": "URL Digest API",
+    "description": "URL Digest API",
+    "x-x402-price": "$0.02",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/url-summary": {
+   "post": {
+    "summary": "URL Summary API",
+    "description": "URL Summary API",
+    "x-x402-price": "$0.02",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/video-brief": {
+   "post": {
+    "summary": "Video Brief API",
+    "description": "Video Brief API",
+    "x-x402-price": "$0.10",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/wallet-balance": {
+   "get": {
+    "summary": "Live wallet balance check for any address on BTC ETH BASE SOL TRON RONIN",
+    "description": "Live wallet balance check for any address on BTC ETH BASE SOL TRON RONIN",
+    "x-x402-price": "$0.001",
+    "x-x402-tier": "always-on",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/web-search": {
+   "post": {
+    "summary": "RAW ranked web search results API \u2014 clean JSON, no rewriting, $0.005 per call",
+    "description": "RAW ranked web search results API \u2014 clean JSON, no rewriting, $0.005 per call",
+    "x-x402-price": "$0.005",
+    "x-x402-tier": "ai-plane",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/x402-conformance": {
+   "post": {
+    "summary": "x402 Conformance Check \u2014 Field-level x402 v2 conformance verdict for up to 3 paid endpoints (challenge shape, scheme, pa",
+    "description": "x402 Conformance Check \u2014 Field-level x402 v2 conformance verdict for up to 3 paid endpoints (challenge shape, scheme, payTo, network,",
+    "x-x402-price": "$0.02",
+    "x-x402-tier": "always-on",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  },
+  "/api/x402/x402-security-scan": {
+   "post": {
+    "summary": "x402 Security Scan \u2014 Multi-vector security posture pass for paid endpoints: TLS enforcement, x402 challenge hygiene (pay",
+    "description": "x402 Security Scan \u2014 Multi-vector security posture pass for paid endpoints: TLS enforcement, x402 challenge hygiene (payTo validity,",
+    "x-x402-price": "$0.05",
+    "x-x402-tier": "always-on",
+    "responses": {
+     "402": {
+      "description": "Payment required \u2014 live x402 challenge in the payment-required header"
+     },
+     "200": {
+      "description": "Paid result (JSON)"
+     }
+    }
+   }
+  }
+ }
+}
