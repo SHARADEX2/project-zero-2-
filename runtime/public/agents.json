@@ -1,0 +1,288 @@
+{
+ "name": "x402-api",
+ "description": "Always-on x402 pay-per-call API host \u2014 35 endpoints, USDC per call, no API key.",
+ "url": "https://x402-api.vercel.app",
+ "storefront": "https://x402-commerce-storefront.vercel.app/",
+ "skills": [
+  {
+   "id": "buyer-spend-report",
+   "endpoint": "https://x402-api.vercel.app/api/x402/buyer-spend-report",
+   "method": "POST",
+   "price": "$0.04",
+   "description": "Buyer Spend Report \u2014 Buyer-side budget analytics for x402 agents: scan USDC transfers FROM a buyer address on Base, per-payee aggregation,",
+   "tier": "always-on"
+  },
+  {
+   "id": "catalog-sync",
+   "endpoint": "https://x402-api.vercel.app/api/x402/catalog-sync",
+   "method": "POST",
+   "price": "$0.03",
+   "description": "Discovery Catalog Sync \u2014 Fresh facilitator discovery census with optional diff-since-date (new/removed endpoints) in one paid call,",
+   "tier": "always-on"
+  },
+  {
+   "id": "code-review",
+   "endpoint": "https://x402-api.vercel.app/api/x402/code-review",
+   "method": "POST",
+   "price": "$0.05",
+   "description": "Code review with cited rationale and risk notes \u2014 paste code, get a senior-style review",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "compare",
+   "endpoint": "https://x402-api.vercel.app/api/x402/compare",
+   "method": "POST",
+   "price": "$0.05",
+   "description": "Compare Options API",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "compare-brief",
+   "endpoint": "https://x402-api.vercel.app/api/x402/compare-brief",
+   "method": "POST",
+   "price": "$0.05",
+   "description": "Compare Brief API",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "data-extract",
+   "endpoint": "https://x402-api.vercel.app/api/x402/data-extract",
+   "method": "POST",
+   "price": "$0.04",
+   "description": "Structured data extraction from any live page \u2014 named fields with verified evidence quotes",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "deep-dossier",
+   "endpoint": "https://x402-api.vercel.app/api/x402/deep-dossier",
+   "method": "POST",
+   "price": "$1.00",
+   "description": "Deep Research Dossier API \u2014 multi-angle cited deep research, $1 per call",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "directory-health",
+   "endpoint": "https://x402-api.vercel.app/api/x402/directory-health",
+   "method": "POST",
+   "price": "$0.05",
+   "description": "Directory Health Feed \u2014 Batch health probe of up to 50 x402 endpoints with import-ready directory rows (status, latency, x402_alive),",
+   "tier": "always-on"
+  },
+  {
+   "id": "entity-brief",
+   "endpoint": "https://x402-api.vercel.app/api/x402/entity-brief",
+   "method": "POST",
+   "price": "$0.25",
+   "description": "Entity Brief API",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "fact-check",
+   "endpoint": "https://x402-api.vercel.app/api/x402/fact-check",
+   "method": "POST",
+   "price": "$0.02",
+   "description": "Claim verification with per-evidence stance and citations \u2014 never guesses",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "fleet-audit",
+   "endpoint": "https://x402-api.vercel.app/api/x402/fleet-audit",
+   "method": "POST",
+   "price": "$0.05",
+   "description": "Fleet Audit \u2014 Batch reliability audit for agent fleets: up to 25 endpoints checked in one paid call (reachability, latency, redirects, TLS,",
+   "tier": "always-on"
+  },
+  {
+   "id": "image-brief",
+   "endpoint": "https://x402-api.vercel.app/api/x402/image-brief",
+   "method": "POST",
+   "price": "$0.03",
+   "description": "Image Brief API",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "image-gen",
+   "endpoint": "https://x402-api.vercel.app/api/x402/image-gen",
+   "method": "POST",
+   "price": "$0.05",
+   "description": "Image Generation API",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "market-pulse",
+   "endpoint": "https://x402-api.vercel.app/api/x402/market-pulse",
+   "method": "POST",
+   "price": "$0.03",
+   "description": "Live market pulse: price context, momentum and news drivers for any asset, cited",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "page-read",
+   "endpoint": "https://x402-api.vercel.app/api/x402/page-read",
+   "method": "POST",
+   "price": "$0.01",
+   "description": "RAW page text extraction \u2014 read any URL to your character budget, $0.01 per call",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "price-check",
+   "endpoint": "https://x402-api.vercel.app/api/x402/price-check",
+   "method": "POST",
+   "price": "$0.02",
+   "description": "Live crypto asset price with median across engines, cited \u2014 BTC ETH SOL any token",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "price-intel",
+   "endpoint": "https://x402-api.vercel.app/api/x402/price-intel",
+   "method": "POST",
+   "price": "$0.04",
+   "description": "Price Intel \u2014 Cross-ecosystem price benchmarking from the live facilitator discovery census: category price distribution",
+   "tier": "always-on"
+  },
+  {
+   "id": "qa-answer",
+   "endpoint": "https://x402-api.vercel.app/api/x402/qa-answer",
+   "method": "POST",
+   "price": "$0.02",
+   "description": "QA Answer API",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "quick-brief",
+   "endpoint": "https://x402-api.vercel.app/api/x402/quick-brief",
+   "method": "POST",
+   "price": "$0.01",
+   "description": "Cited quick answer from one live web search \u2014 in seconds, $0.01 per call",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "reliability-audit",
+   "endpoint": "https://x402-api.vercel.app/api/x402/reliability-audit",
+   "method": "POST",
+   "price": "$0.02",
+   "description": "Reliability audit for AI agent fleets \u2014 up to 3 endpoints checked in one paid call, $0.02 (3-for-1 bonus)",
+   "tier": "always-on"
+  },
+  {
+   "id": "research-brief",
+   "endpoint": "https://x402-api.vercel.app/api/x402/research-brief",
+   "method": "POST",
+   "price": "$0.05",
+   "description": "Cited research brief from 3-6 live sources, per-claim citations, $0.05 per call",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "research-pass",
+   "endpoint": "https://x402-api.vercel.app/api/x402/research-pass",
+   "method": "POST",
+   "price": "$0.05",
+   "description": "Research Pass: cited answer + independent fact-check + full source list in one call",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "risk-passport",
+   "endpoint": "https://x402-api.vercel.app/api/x402/risk-passport",
+   "method": "POST",
+   "price": "$0.05",
+   "description": "Risk Passport API",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "sentiment-scan",
+   "endpoint": "https://x402-api.vercel.app/api/x402/sentiment-scan",
+   "method": "POST",
+   "price": "$0.03",
+   "description": "Sentiment Scan API",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "settlement-certificate",
+   "endpoint": "https://x402-api.vercel.app/api/x402/settlement-certificate",
+   "method": "POST",
+   "price": "$0.03",
+   "description": "Settlement Certificate \u2014 Turn a Base txid into a machine-readable x402 settlement receipt: status, USDC transfer decode (from/to/amount),",
+   "tier": "always-on"
+  },
+  {
+   "id": "source-list",
+   "endpoint": "https://x402-api.vercel.app/api/x402/source-list",
+   "method": "POST",
+   "price": "$0.02",
+   "description": "Source List API",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "speech-synth",
+   "endpoint": "https://x402-api.vercel.app/api/x402/speech-synth",
+   "method": "POST",
+   "price": "$0.02",
+   "description": "Speech Synthesis API",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "transcribe",
+   "endpoint": "https://x402-api.vercel.app/api/x402/transcribe",
+   "method": "POST",
+   "price": "$0.03",
+   "description": "Transcribe API",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "url-digest",
+   "endpoint": "https://x402-api.vercel.app/api/x402/url-digest",
+   "method": "POST",
+   "price": "$0.02",
+   "description": "URL Digest API",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "url-summary",
+   "endpoint": "https://x402-api.vercel.app/api/x402/url-summary",
+   "method": "POST",
+   "price": "$0.02",
+   "description": "URL Summary API",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "video-brief",
+   "endpoint": "https://x402-api.vercel.app/api/x402/video-brief",
+   "method": "POST",
+   "price": "$0.10",
+   "description": "Video Brief API",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "wallet-balance",
+   "endpoint": "https://x402-api.vercel.app/api/x402/wallet-balance",
+   "method": "GET",
+   "price": "$0.001",
+   "description": "Live wallet balance check for any address on BTC ETH BASE SOL TRON RONIN",
+   "tier": "always-on"
+  },
+  {
+   "id": "web-search",
+   "endpoint": "https://x402-api.vercel.app/api/x402/web-search",
+   "method": "POST",
+   "price": "$0.005",
+   "description": "RAW ranked web search results API \u2014 clean JSON, no rewriting, $0.005 per call",
+   "tier": "ai-plane"
+  },
+  {
+   "id": "x402-conformance",
+   "endpoint": "https://x402-api.vercel.app/api/x402/x402-conformance",
+   "method": "POST",
+   "price": "$0.02",
+   "description": "x402 Conformance Check \u2014 Field-level x402 v2 conformance verdict for up to 3 paid endpoints (challenge shape, scheme, payTo, network,",
+   "tier": "always-on"
+  },
+  {
+   "id": "x402-security-scan",
+   "endpoint": "https://x402-api.vercel.app/api/x402/x402-security-scan",
+   "method": "POST",
+   "price": "$0.05",
+   "description": "x402 Security Scan \u2014 Multi-vector security posture pass for paid endpoints: TLS enforcement, x402 challenge hygiene (payTo validity,",
+   "tier": "always-on"
+  }
+ ]
+}
