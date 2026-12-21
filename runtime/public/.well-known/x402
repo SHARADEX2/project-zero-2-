@@ -241,9 +241,9 @@
   }
  ],
  "discovery": {
-  "llms_txt": "https://x402-api.vercel.app/llms.txt",
-  "openapi": "https://x402-api.vercel.app/openapi.json",
-  "agents": "https://x402-api.vercel.app/agents.json"
+  "llms_txt": "https://x402-api-psi.vercel.app/llms.txt",
+  "openapi": "https://x402-api-psi.vercel.app/openapi.json",
+  "agents": "https://x402-api-psi.vercel.app/agents.json"
  },
  "storefront": "https://x402-commerce-storefront.vercel.app/"
 }

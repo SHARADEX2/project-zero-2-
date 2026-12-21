@@ -1,6 +1,6 @@
 # x402 API — always-on pay-per-call endpoints
 
-> Base URL: https://x402-api.vercel.app
+> Base URL: https://x402-api-psi.vercel.app
 > Payment: x402 v2 exact (HTTP 402, USDC per call, buyer side gasless) on Base / Arbitrum One / Polygon / Avalanche.
 > Machine surfaces: /openapi.json, /agents.json, /.well-known/x402, /api/x402/metrics
 > Human storefront: https://x402-commerce-storefront.vercel.app/ — custom SKU requests: open an issue there.
