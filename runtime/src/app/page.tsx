@@ -1,4 +1,4 @@
-const BASE = "https://x402-api.vercel.app";
+const BASE = "https://x402-api-psi.vercel.app";
 const SKUS = [
   { id: "buyer-spend-report", price: "$0.04", name: "Buyer Spend Report \u2014 Buyer-side budget analytics for x402 agents: scan USDC transfers\u2026", tier: "always-on" },
   { id: "catalog-sync", price: "$0.03", name: "Discovery Catalog Sync \u2014 Fresh facilitator discovery census with optional\u2026", tier: "always-on" },
