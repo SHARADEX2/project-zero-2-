@@ -16,7 +16,33 @@
       "pay_to": "0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997",
       "facilitator": "https://facilitator.payai.network",
       "mechanism": "Unauthenticated call -> 402 challenge -> sign EIP-3009 USDC authorization -> retry with X-PAYMENT header -> facilitator settles on-chain after success.",
-      "note": "The challenge served on any unpaid request is authoritative."
+      "note": "The challenge served on any unpaid request is authoritative. All four rails settle native USDC to the same payTo at the same price — pay from whichever chain your wallet already holds USDC on.",
+      "networks": [
+        {
+          "network": "eip155:8453",
+          "label": "Base",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC"
+        },
+        {
+          "network": "eip155:42161",
+          "label": "Arbitrum One",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "asset_symbol": "USDC"
+        },
+        {
+          "network": "eip155:137",
+          "label": "Polygon",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "asset_symbol": "USDC"
+        },
+        {
+          "network": "eip155:43114",
+          "label": "Avalanche",
+          "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "asset_symbol": "USDC"
+        }
+      ]
     }
   },
   "capabilities": [
