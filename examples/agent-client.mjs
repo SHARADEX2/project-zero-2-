@@ -22,6 +22,8 @@ if (!key) {
 
 const account = privateKeyToAccount(key);
 const fetchWithPayment = wrapFetchWithPaymentFromConfig(fetch, {
+  // The challenge accepts up to 4 payment rails (Base primary, Arbitrum One,
+  // Polygon, Avalanche — native USDC on each); this example pays on Base:
   schemes: [{ network: "eip155:8453", client: new ExactEvmScheme(account) }],
 });
 
