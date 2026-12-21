@@ -12,6 +12,8 @@
  * Env:     CDP_API_KEY (create an API key in the Coinbase Developer Platform
  *          portal — the SDK reads it from the environment)
  * Fund:    the printed wallet address with USDC on Base mainnet (eip155:8453)
+ *           (the challenge also accepts Arbitrum One / Polygon / Avalanche USDC;
+ *            this example pays on the primary Base rail)
  *
  * Omitting the `environment` option targets Base MAINNET — exactly the network
  * this catalog charges on ("development" would switch to Base testnet).
