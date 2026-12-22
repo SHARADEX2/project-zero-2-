@@ -5,7 +5,7 @@ const SKUS = [
   { id: "code-review", price: "$0.05", name: "Code review with cited rationale and risk notes \u2014 paste code, get a senior-style review", tier: "ai-plane" },
   { id: "compare", price: "$0.05", name: "Compare Options API", tier: "ai-plane" },
   { id: "compare-brief", price: "$0.05", name: "Compare Brief API", tier: "ai-plane" },
-  { id: "data-extract", price: "$0.04", name: "Structured data extraction from any live page \u2014 named fields with verified evidence\u2026", tier: "ai-plane" },
+  { id: "data-extract", price: "$0.04", name: "Structured data extraction from any live page \u2014 named fields with verified evidence quotes\u2026", tier: "ai-plane" },
   { id: "deep-dossier", price: "$1.00", name: "Deep Research Dossier API \u2014 multi-angle cited deep research, $1 per call", tier: "ai-plane" },
   { id: "directory-health", price: "$0.05", name: "Directory Health Feed \u2014 Batch health probe of up to 50 x402 endpoints with import-ready\u2026", tier: "always-on" },
   { id: "entity-brief", price: "$0.25", name: "Entity Brief API", tier: "ai-plane" },
@@ -14,7 +14,7 @@ const SKUS = [
   { id: "image-brief", price: "$0.03", name: "Image Brief API", tier: "ai-plane" },
   { id: "image-gen", price: "$0.05", name: "Image Generation API", tier: "ai-plane" },
   { id: "market-pulse", price: "$0.03", name: "Live market pulse: price context, momentum and news drivers for any asset, cited", tier: "ai-plane" },
-  { id: "page-read", price: "$0.01", name: "RAW page text extraction \u2014 read any URL to your character budget, $0.01 per call", tier: "ai-plane" },
+  { id: "page-read", price: "$0.01", name: "RAW page text extraction \u2014 read any URL to your character budget, $0.01 per call", tier: "always-on" },
   { id: "price-check", price: "$0.02", name: "Live crypto asset price with median across engines, cited \u2014 BTC ETH SOL any token", tier: "ai-plane" },
   { id: "price-intel", price: "$0.04", name: "Price Intel \u2014 Cross-ecosystem price benchmarking from the live facilitator discovery\u2026", tier: "always-on" },
   { id: "qa-answer", price: "$0.02", name: "QA Answer API", tier: "ai-plane" },
@@ -24,7 +24,7 @@ const SKUS = [
   { id: "research-pass", price: "$0.05", name: "Research Pass: cited answer + independent fact-check + full source list in one call", tier: "ai-plane" },
   { id: "risk-passport", price: "$0.05", name: "Risk Passport API", tier: "ai-plane" },
   { id: "sentiment-scan", price: "$0.03", name: "Sentiment Scan API", tier: "ai-plane" },
-  { id: "settlement-certificate", price: "$0.03", name: "Settlement Certificate \u2014 Turn a Base txid into a machine-readable x402 settlement\u2026", tier: "always-on" },
+  { id: "settlement-certificate", price: "$0.03", name: "Settlement Certificate \u2014 Turn a Base txid into a machine-readable settlement\u2026", tier: "always-on" },
   { id: "source-list", price: "$0.02", name: "Source List API", tier: "ai-plane" },
   { id: "speech-synth", price: "$0.02", name: "Speech Synthesis API", tier: "ai-plane" },
   { id: "transcribe", price: "$0.03", name: "Transcribe API", tier: "ai-plane" },
@@ -83,7 +83,7 @@ export default function Home() {
           <Card style={{ padding: 20 }}>
             <div style={{ color: c.dim, fontSize: 12, marginBottom: 6 }}>CHALLENGE-PLANE SKUS</div>
             <div style={{ fontSize: 26, fontWeight: 600, color: c.warn }}>{aiPlane.length}</div>
-            <div style={{ color: c.dim, fontSize: 13 }}>24/7 payment challenge; engine at the primary origin until activation</div>
+            <div style={{ color: c.dim, fontSize: 13 }}>24/7 payment challenge; delivery activates with the gateway key</div>
           </Card>
           <Card style={{ padding: 20 }}>
             <div style={{ color: c.dim, fontSize: 12, marginBottom: 6 }}>PAYMENT RAILS</div>
@@ -157,7 +157,7 @@ export default function Home() {
 
         <footer style={{ borderTop: `1px solid ${c.line}`, paddingTop: 24, color: c.dim, fontSize: 13, lineHeight: 1.8 }}>
           <div>
-            Human-friendly storefront:{" "}
+            Human-friendly storefront: {" "}
             <a href="https://x402-commerce-storefront.vercel.app/" style={{ color: c.acc }}>
               x402-commerce-storefront.vercel.app
             </a>
