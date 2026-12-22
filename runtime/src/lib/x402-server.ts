@@ -105,7 +105,7 @@ export const RAIL_SUMMARY =
 
 const RAIL_LABELS: Record<string, string> = {
   "eip155:8453": "Base",
-  "eip155:42161": "Arbitrum",
+  "eip155:42161": "Arbitrum One",
   "eip155:137": "Polygon",
   "eip155:43114": "Avalanche",
 };
