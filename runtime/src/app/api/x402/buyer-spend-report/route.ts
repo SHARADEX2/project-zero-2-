@@ -127,7 +127,7 @@ async function handler(request: NextRequest): Promise<NextResponse> {
 const spndDiscovery = {
   method: "POST",
   bodyType: "json",
-  input: { address: "0x<buyer address>", lookback_blocks: 20000, budget_usd: 0.5 },
+  input: { address: "0x1111111111111111111111111111111111111111", lookback_blocks: 20000, budget_usd: 0.5 },
   inputSchema: {
     type: "object",
     properties: {

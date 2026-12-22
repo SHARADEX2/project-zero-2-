@@ -148,7 +148,7 @@ async function handler(request: NextRequest): Promise<NextResponse> {
 const setcDiscovery = {
   method: "POST",
   bodyType: "json",
-  input: { txid: "0x<64-hex Base transaction hash>" },
+  input: { txid: "0x1111111111111111111111111111111111111111111111111111111111111111" },
   inputSchema: {
     type: "object",
     properties: {

@@ -104,7 +104,7 @@ async function handler(request: NextRequest): Promise<NextResponse> {
   let probeX402 = false;
   if (body.probe_x402 !== undefined) {
     if (typeof body.probe_x402 !== "boolean") {
-      return jsonError(400, { error: "invalid_probe_x402", detail: "boolean, optional (default false) });
+      return jsonError(400, { error: "invalid_probe_x402", detail: "boolean, optional (default false)" });
     }
     probeX402 = body.probe_x402;
   }
