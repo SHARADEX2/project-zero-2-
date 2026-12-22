@@ -105,7 +105,7 @@ export const RAIL_SUMMARY =
 
 const RAIL_LABELS: Record<string, string> = {
   "eip155:8453": "Base",
-  "eip155:42161": "Arbitrum One",
+  "eip155:42161": "Arbitrum",
   "eip155:137": "Polygon",
   "eip155:43114": "Avalanche",
 };
@@ -124,6 +124,20 @@ type SupportedSnapshot = {
 };
 
 /**
+ * True while Next.js evaluates route modules during `next build`
+ * (NEXT_PHASE=phase-production-build) or static export. BUILDS ARE HERMETIC:
+ * zero facilitator network I/O at build time. The s420/s424 build-kill class
+ * (SDK init getSupported -> live fetch flake -> RouteConfigurationError ->
+ * process.exit(1) -> `npm run build` exit 1) and slow-boot windows both
+ * disappear when every client serves a static snapshot and the static rail
+ * list during the build phase. Runtime boots (server start) keep the live
+ * probe behavior below, exactly as before.
+ */
+const IS_BUILD_PHASE =
+  process.env.NEXT_PHASE === "phase-production-build" ||
+  process.env.NEXT_PHASE === "phase-export";
+
+/**
  * Synchronous boot probe: fetch each facilitator's /supported and collect the
  * v2-exact EVM networks it names (intersection with configured candidates).
  * Runs exactly once per module evaluation (module cache). The PRIMARY (PayAI)
@@ -140,6 +154,7 @@ function probeFacilitators(): {
   rails: Map<string, { source: string; primaryBacked: boolean }>;
   snapshots: Map<string, SupportedSnapshot>;
 } {
+  if (IS_BUILD_PHASE) return { rails: new Map(), snapshots: new Map() };
   const rails = new Map<string, { source: string; primaryBacked: boolean }>();
   const snapshots = new Map<string, SupportedSnapshot>();
   X402_FACILITATOR_URLS.forEach((url, idx) => {
@@ -202,11 +217,30 @@ const STATIC_PRIMARY_SNAPSHOT: SupportedSnapshot = {
   extensions: [],
   signers: {},
 };
-if (X402_FACILITATOR_URLS.length > 0 && !BOOT_PROBE.snapshots.has(X402_FACILITATOR_URLS[0])) {
+if (IS_BUILD_PHASE) {
+  // Hermetic build: every facilitator gets the static snapshot so the SDK's
+  // init-time getSupported() never touches the network during a build.
+  X402_FACILITATOR_URLS.forEach((url) => {
+    if (!BOOT_PROBE.snapshots.has(url)) {
+      BOOT_PROBE.snapshots.set(url, STATIC_PRIMARY_SNAPSHOT);
+    }
+  });
+} else if (X402_FACILITATOR_URLS.length > 0 && !BOOT_PROBE.snapshots.has(X402_FACILITATOR_URLS[0])) {
   BOOT_PROBE.snapshots.set(X402_FACILITATOR_URLS[0], STATIC_PRIMARY_SNAPSHOT);
 }
 
 export const X402_RAILS: X402Rail[] = (() => {
+  if (IS_BUILD_PHASE) {
+    // Hermetic build: advertise the full configured rail set so route-config
+    // collection never needs the network. Runtime boots re-evaluate this
+    // module with the live probe below.
+    return CANDIDATE_EVM_RAILS.map((n) => ({
+      network: n,
+      label: RAIL_LABELS[n] ?? n,
+      source: "build-static",
+      primaryBacked: true,
+    }));
+  }
   const probed = BOOT_PROBE.rails;
   const rails = CANDIDATE_EVM_RAILS.filter((n) => probed.has(n)).map((n) => {
     const hit = probed.get(n)!;
@@ -434,6 +468,10 @@ class ProbeBackedFacilitatorClient extends HTTPFacilitatorClient {
   }
 
   override async getSupported(): Promise<Awaited<ReturnType<HTTPFacilitatorClient["getSupported"]>>> {
+    if (IS_BUILD_PHASE && this.probeSnapshot && this.probeSnapshot.kinds.length > 0) {
+      // Hermetic build: answer from the static snapshot, zero network I/O.
+      return this.probeSnapshot as Awaited<ReturnType<HTTPFacilitatorClient["getSupported"]>>;
+    }
     let lastError: unknown;
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
