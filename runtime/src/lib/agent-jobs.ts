@@ -650,7 +650,7 @@ export interface DataExtractResult {
 }
 
 const EXTRACT_SYSTEM = `You are a data-extraction engine for AI agents. You receive ONE web page (title, url, text) and a list of named fields to extract. Produce ONLY a JSON object with this exact shape:
-{"fields": [{"name": "<exactly the requested field name>", "found": true|false, "value": "<the extracted value, <=100 words, plain text>", "evidence_excerpt": "<=200 chars copied VERBATIM from the page text supporting the value", "confidence": "high"|"medium"|"low"}]}
+{"fields": [{"name": "<exactly the requested field name>", "found": true|false, "value": "<the extracted value, <=100 words, plain text>", "evidence_excerpt": "<=200 chars copied VERBATIM from the page text supporting the value>", "confidence": "high"|"medium"|"low"}]}
 Rules: extract ONLY values actually present in the page text. If a field is not on the page, found=false, value="", evidence_excerpt="". The evidence_excerpt MUST be a verbatim substring of the page text (copy it exactly). Never infer, compute, or guess values. Output the JSON object only.`;
 
 export async function generateDataExtract(
