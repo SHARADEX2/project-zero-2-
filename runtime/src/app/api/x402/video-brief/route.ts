@@ -99,7 +99,7 @@ async function handler(request: NextRequest): Promise<NextResponse> {
   }
   const perHour = slidingWindow(`vb:iph:${ip}`, 6, 3_600_000);
   if (!perHour.ok) {
-    return jsonError(429, { error: "rate_l_limited", retry_after_seconds: perHour.retryAfterSeconds }, perHour.retryAfterSeconds);
+    return jsonError(429, { error: "rate_limited", retry_after_seconds: perHour.retryAfterSeconds }, perHour.retryAfterSeconds);
   }
   const globalHour = slidingWindow("vb:global", 8, 3_600_000);
   if (!globalHour.ok) {
