@@ -1,6 +1,6 @@
 /**
- * url-digest engine (5th SKU, s352-user-session — owner directive "increase to
- * 10 from 4"). POST /api/x402/url-digest
+ * url-digest engine (5th SKU, s352-user-session — owner directive "increase to 10
+ * from 4"). POST /api/x402/url-digest
  *   Body: { "url": http(s) URL (required),
  *           "max_points"?: 3..8 (default 5) }
  *
