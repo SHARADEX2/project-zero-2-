@@ -1,6 +1,6 @@
 /**
- * qa-answer engine (7th SKU, s352-user-session — owner directive "increase to
- * 10 from 4"). POST /api/x402/qa-answer
+ * qa-answer engine (7th SKU, s352-user-session — owner directive "increase to 10
+ * from 4"). POST /api/x402/qa-answer
  *   Body: { "url": http(s) URL (required),
  *           "question": string 10..300 chars (required) }
  *
