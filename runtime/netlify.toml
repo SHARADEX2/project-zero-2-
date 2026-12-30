@@ -1,0 +1,9 @@
+# Netlify config — x402 always-on API host (Next.js 16)
+# Import: netlify.com → Add new site → Import from Git → SHARADEX2/project-zero-2-
+# Site settings when importing: Base directory = runtime
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
