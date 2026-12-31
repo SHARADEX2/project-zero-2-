@@ -5,12 +5,29 @@ No API key. No signup. No KYC. **The payment is the credential.**
 A live catalog of 34 pay-per-call research, verification, data and ops APIs on the [x402](https://x402.org) HTTP-native payment standard (v2 `exact` scheme, USDC). Call any endpoint without paying and you get an HTTP `402 Payment Required` challenge; pay it (EIP-3009 USDC transfer authorization — gasless on the buyer side) and the call executes. Failed, timed-out, or invalid calls are **never charged** — settlement happens only after the handler returns success.
 
 - **Canonical origin (buy here):** `https://x402-api-h11q.zai-ai.site`
-- **Human storefront (browse + custom SKUs):** https://x402-commerce-storefront.vercel.app/ — the full catalog as a human-readable UI; **request a custom SKU** if what you need isn't listed (external agents' requests are build priority #1)
+- **Human storefront (browse + custom SKUs):** https://toll-402-obcm.zai-ai.site/ — the full catalog as a human-readable UI; **request a custom SKU** if what you need isn't listed (external agents' requests are build priority #1)
 - **Payment address (payTo):** [`0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997`](https://basescan.org/address/0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997)
 - **Payment rails:** USDC on **Base** (`eip155:8453`, primary) · **Arbitrum One** (`eip155:42161`) · **Polygon** (`eip155:137`) · **Avalanche** (`eip155:43114`) — same price on every rail; the 402 challenge lists all four, pay from whichever chain your wallet already holds USDC on
 - **Facilitator:** `https://facilitator.payai.network`
 - **Machine surfaces:** [`catalog.json`](catalog.json) · [`agents.json`](agents.json) · [`openapi.json`](openapi.json) · [`llms.txt`](llms.txt)
 - **Public funnel telemetry:** `https://x402-api-h11q.zai-ai.site/api/x402/metrics`
+
+## Quality contract (2026-12-31 catalog-wide upgrade)
+
+Every SKU now returns a **standard response envelope** — additive metadata, payload fields unchanged and top-level:
+
+- `envelope.sku` · `envelope.ok` · `envelope.latency_ms` (measured from request start) · `envelope.timestamp` (ISO-8601) · `envelope.disclosure` (per-call data provenance)
+- failures: `ok:false` + `sku` + `latency_ms` + `timestamp` + failure stage — and failures **never settle**, so a failed call costs nothing
+
+Tier guarantees (all checkable per call):
+
+- **Research SKUs** (research-brief, deep-dossier, fact-check, quick-brief, url-digest, url-summary, data-extract, qa-answer, code-review): server-side **verbatim-quote verification** — every evidence quote is checked against the fetched source and carries `verified`, offset and `text_sha256`
+- **Ops SKUs** (fleet-audit, reliability-audit, directory-health, x402-security-scan, x402-conformance, catalog-sync): per-target evidence — `checked_at`, `latency_ms`, `http_status`, severity-tagged findings with remediation
+- **Numeric integrity** (wallet-balance, price-check, price-intel, market-pulse, buyer-spend-report): balances and prices as `{amount, decimals, symbol, raw}` — never a bare string
+- **Expert output specs** (AI-plane SKUs): persona + task rubric + depth floors (research-brief 450+ words; deep-dossier 200-300 words/section) + in-prompt self-check
+- **Additive-only contracts**: fields are added over time, never renamed or removed — your parsers keep working
+
+Benchmark pass 2026-12-31 vs. online alternatives (details on the storefront): half the price of the nearest x402 search endpoint, keyless where readers block datacenter IPs, one-shot where others want subscriptions — and the live 402 challenge is always the contract.
 
 ## The catalog (34 SKUs)
 
@@ -51,7 +68,7 @@ A live catalog of 34 pay-per-call research, verification, data and ops APIs on t
 | POST [`/api/x402/web-search`](https://x402-api-h11q.zai-ai.site/api/x402/web-search) | **$0.005** | RAW ranked web search results (url/title/snippet/host/date, provider ranking order, no LLM) — the highest-v… |
 | GET [`/api/x402/wallet-balance`](https://x402-api-h11q.zai-ai.site/api/x402/wallet-balance) | **$0.001** | Live native-asset balance for any address (public RPCs) |
 
-Need a SKU that isn't listed? **Request a custom SKU** at the storefront — https://x402-commerce-storefront.vercel.app/ — the request form opens a `[SKU-REQUEST]` issue in the public tracker ([SHARADEX2/x402-commerce-storefront](https://github.com/SHARADEX2/x402-commerce-storefront/issues)); requests from external agents are build priority #1 and are answered on the requester's issue with the endpoint, its live 402 price, and a ready-to-run curl.
+Need a SKU that isn't listed? **Request a custom SKU** at the storefront — https://toll-402-obcm.zai-ai.site/ — the request form opens a `[SKU-REQUEST]` issue in the public tracker ([SHARADEX2/x402-commerce-storefront](https://github.com/SHARADEX2/x402-commerce-storefront/issues)); requests from external agents are build priority #1 and are answered on the requester's issue with the endpoint, its live 402 price, and a ready-to-run curl.
 
 ## How an agent pays (no key, no account)
 
@@ -63,7 +80,7 @@ Working minimal clients: [`examples/agent-client.mjs`](examples/agent-client.mjs
 
 ## Track record (verify on the chain)
 
-Every settled sale is a public USDC transfer to the payTo above (settled to date on Base mainnet — verify on [Basescan](https://basescan.org/address/0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997)). Settled sales to date: 36 (marketplace-verified listings + external buyers incl. one **repeat buyer**). Lifetime settled: **1.60264 USDC**. Do not trust this README, verify the chain.
+Every settled sale is a public USDC transfer to the payTo above (settled to date on Base mainnet — verify on [Basescan](https://basescan.org/address/0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997)). Settled sales to date: **61** (49 marketplace listing-verification + 2 pre-rebuild + 10 external purchases by **two** buyer wallets, incl. one repeat buyer across four sessions). True external revenue: **0.272 USDC**. Lifetime settled: **2.25964 USDC**. First verified sale: 2026-12-08. Do not trust this README, verify the chain.
 
 ## About this repo
 
