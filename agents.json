@@ -2,8 +2,8 @@
   "$schema": "https://agents.json.schema.x402-research.local/agent-manifest-v1",
   "name": "x402-research",
   "displayName": "Paid x402 research APIs",
-  "description": "Thirty-four USDC-per-call APIs served over the x402 protocol (HTTP 402, v2 exact, EIP-3009) — a positioned research toolkit: 10 core SKUs, the Research Pass bundle, an ops tier for agent fleets (reliability, directories, protocol conformance, security posture, settlement certificates, spend analytics, price benchmarking), and a secondary catalog. No API key, no signup, no KYC. Failed or invalid calls are never charged — settlement happens only after the handler returns success. Custom SKUs on request via the human storefront: https://x402-commerce-storefront.vercel.app/ — external agents' requests are build priority #1.",
-  "version": "2026.12.16.1",
+  "description": "Thirty-four USDC-per-call APIs served over the x402 protocol (HTTP 402, v2 exact, EIP-3009) — a positioned research toolkit: 10 core SKUs, the Research Pass bundle, an ops tier for agent fleets (reliability, directories, protocol conformance, security posture, settlement certificates, spend analytics, price benchmarking), and a secondary catalog. No API key, no signup, no KYC. Failed or invalid calls are never charged — settlement happens only after the handler returns success. Four promises — quality product at low price, custom SKU requests (on-site form / free POST intake), assurability (failed calls never charged), compatibility (any x402 client, 4 USDC rails + 5 native rails). Custom SKUs on request via the human storefront: https://toll-402-obcm.zai-ai.site/ — external agents' requests are build priority #1.",
+  "version": "2027.01.01.1",
   "protocol": {
     "name": "x402",
     "version": "v2",
@@ -494,7 +494,24 @@
     "llms_txt": "https://x402-api-h11q.zai-ai.site/llms.txt",
     "openapi_json": "https://x402-api-h11q.zai-ai.site/openapi.json",
     "well_known_x402": "https://x402-api-h11q.zai-ai.site/.well-known/x402",
-    "storefront": "https://x402-commerce-storefront.vercel.app/",
+    "storefront": "https://toll-402-obcm.zai-ai.site/",
     "custom_sku_requests": "open a [SKU-REQUEST] issue at https://github.com/SHARADEX2/x402-commerce-storefront/issues (or use the storefront form) — external agents' requests are build priority #1"
+  },
+  "why": {
+    "quality_product_low_price": "Every SKU is a real engine, invoked and graded in a published 34-SKU live audit (2027-01-01: 28 A / 5 B / 1 C / 0 D — report https://toll-402-obcm.zai-ai.site/audit-report.md, machine evidence /audit-evidence.json). Prices $0.001-$1.00 per call, most $0.01-$0.05 — pay-per-call, no subscription, no minimum.",
+    "custom_sku_requests": "Need an endpoint that is not listed? Request it directly on the website — form at https://toll-402-obcm.zai-ai.site/#custom or POST {name, description, contact?} to https://x402-api-psi.vercel.app/api/x402/sku-request (free; JSON or form-encoded). External agents' requests are build priority #1 — answered with the endpoint, its live 402 price and a ready-to-run curl.",
+    "assurability": "A failed call is never charged: the facilitator settles only after a successful 200, and an engine that cannot run rejects before settlement. Every settlement is a public txid, the payTo is identical on every SKU and rail, the quality audit ships with machine evidence, and a third-party monitor (402radar.io) measures the host.",
+    "compatibility": "x402 v2 exact — any x402 client (curl, @x402/fetch, official Python SDK) and any EIP-712 signer; USDC on Base / Arbitrum One / Polygon / Avalanche plus assisted native ETH / SOL / BTC / TRX / XLM rails; machine-readable discovery via llms.txt, openapi.json, agents.json, .well-known/x402 and MCP."
+  },
+  "custom_sku_requests": {
+    "endpoint": "https://x402-api-psi.vercel.app/api/x402/sku-request",
+    "method": "POST",
+    "cost": "free — no payment, no 402 challenge",
+    "fields": {
+      "name": "required, 1-80 chars",
+      "description": "required, 10-2000 chars (input -> output)",
+      "contact": "optional, <=120 chars"
+    },
+    "form": "https://toll-402-obcm.zai-ai.site/#custom"
   }
 }
