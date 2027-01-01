@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * Catalog storefront (human UI + custom-SKU requests): https://x402-commerce-storefront.vercel.app/
+ * Catalog storefront (human UI + custom-SKU requests): https://toll-402-obcm.zai-ai.site/
+ * Custom SKU request intake (free): POST https://x402-api-psi.vercel.app/api/x402/sku-request
+ * Four promises: quality product at low price · custom SKU requests · assurability (failed calls never charged) · compatibility (any x402 client)
  * Project Zero x402 — minimal paying agent client (official TypeScript SDK).
  *
  * Install:  npm install @x402/fetch @x402/evm viem
