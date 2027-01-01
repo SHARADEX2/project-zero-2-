@@ -105,7 +105,7 @@ export const RAIL_SUMMARY =
 
 const RAIL_LABELS: Record<string, string> = {
   "eip155:8453": "Base",
-  "eip155:42161": "Arbitrum One",
+  "eip155:42161": "Arbitrum",
   "eip155:137": "Polygon",
   "eip155:43114": "Avalanche",
 };
@@ -382,6 +382,16 @@ export const X402_FLEETAUDIT_PRICE = process.env.X402_FLEETAUDIT_PRICE ?? "$0.05
 export const X402_DIRECTORYHEALTH_PRICE = process.env.X402_DIRECTORYHEALTH_PRICE ?? "$0.05";
 export const X402_X402CONFORMANCE_PRICE = process.env.X402_X402CONFORMANCE_PRICE ?? "$0.02";
 export const X402_CATALOGSYNC_PRICE = process.env.X402_CATALOGSYNC_PRICE ?? "$0.03";
+export const X402_PAYMENTVERIFY_PRICE = process.env.X402_PAYMENTVERIFY_PRICE ?? "$0.02";
+export const X402_LISTINGGENERATOR_PRICE = process.env.X402_LISTINGGENERATOR_PRICE ?? "$0.03";
+export const X402_FACILITATORHEALTH_PRICE = process.env.X402_FACILITATORHEALTH_PRICE ?? "$0.02";
+export const X402_DISCOVERYSEARCH_PRICE = process.env.X402_DISCOVERYSEARCH_PRICE ?? "$0.03";
+export const X402_DOMAININTEL_PRICE = process.env.X402_DOMAININTEL_PRICE ?? "$0.03";
+export const X402_MARKETFEARGREED_PRICE = process.env.X402_MARKETFEARGREED_PRICE ?? "$0.02";
+export const X402_MCPDIRECTORYHEALTH_PRICE = process.env.X402_MCPDIRECTORYHEALTH_PRICE ?? "$0.05";
+export const X402_SECFILINGRISK_PRICE = process.env.X402_SECFILINGRISK_PRICE ?? "$0.04";
+export const X402_AGENTCARDCHECK_PRICE = process.env.X402_AGENTCARDCHECK_PRICE ?? "$0.03";
+export const X402_COUNTERPARTYCHECK_PRICE = process.env.X402_COUNTERPARTYCHECK_PRICE ?? "$0.04";
 export const X402_RESEARCHPASS_PRICE = process.env.X402_RESEARCHPASS_PRICE ?? "$0.05";
 export const X402_SECSCAN_PRICE = process.env.X402_SECSCAN_PRICE ?? "$0.05";
 export const X402_SETCERT_PRICE = process.env.X402_SETCERT_PRICE ?? "$0.03";
