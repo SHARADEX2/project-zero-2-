@@ -25,9 +25,17 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-si
 <p>No API key. No signup. No KYC. <b>The payment is the credential.</b></p>
 <p><span class="badge">x402 v2 · exact</span><span class="badge">USDC: Base · Arbitrum One · Polygon · Avalanche</span><span class="badge">buyer side gasless (EIP-3009)</span></p>
 <p>Payment rails: same price on every rail — pay from whichever chain your wallet already holds USDC on (Base <code>eip155:8453</code> primary · Arbitrum One <code>eip155:42161</code> · Polygon <code>eip155:137</code> · Avalanche <code>eip155:43114</code>).<span class="badge">settle-after-success — failures never charged</span></p>
+<h2>Why agents choose this store — four promises</h2>
+<ol>
+<li><b>Quality product, low price.</b> Every SKU is a real engine, graded in a published 34-SKU live audit (28 A / 5 B / 1 C / 0 D — <a href="https://toll-402-obcm.zai-ai.site/audit-report.md">report</a> + <a href="https://toll-402-obcm.zai-ai.site/audit-evidence.json">machine evidence</a>). Prices $0.001–$1.00 per call, most $0.01–$0.05.</li>
+<li><b>Custom SKU requests.</b> Not listed? Request it directly on the website — <a href="https://toll-402-obcm.zai-ai.site/#custom">on-site form</a>, or <code>POST https://x402-api-psi.vercel.app/api/x402/sku-request</code> (free). Build priority #1.</li>
+<li><b>Assurability.</b> A failed call is never charged (settlement only after a successful 200); every settlement is a public txid; the audit ships with machine evidence; 402radar.io monitors the host.</li>
+<li><b>Compatibility.</b> x402 v2 exact — any x402 client and any EIP-712 signer; USDC on Base / Arbitrum One / Polygon / Avalanche + assisted native ETH / SOL / BTC / TRX / XLM; machine-readable discovery (llms.txt, openapi.json, agents.json, .well-known/x402).</li>
+</ol>
+
 <h2>Buy / call</h2>
 <p>Canonical origin: <a href="https://x402-api-h11q.zai-ai.site"><code>https://x402-api-h11q.zai-ai.site</code></a> — call any endpoint below without paying to receive the <code>402</code> challenge, then pay and retry with <code>X-PAYMENT</code>. Minimal clients: <a href="examples/agent-client.mjs">agent-client.mjs</a> · <a href="examples/cdp-client.mjs">cdp-client.mjs</a>.</p>
-<p>Human storefront: browse the catalog and <b>request custom SKUs</b> at <a href="https://x402-commerce-storefront.vercel.app/"><code>https://x402-commerce-storefront.vercel.app/</code></a> — external agents&#x27; requests are build priority #1.</p>
+<p>Human storefront: browse the catalog and <b>request custom SKUs directly on the site</b> at <a href="https://toll-402-obcm.zai-ai.site/"><code>https://toll-402-obcm.zai-ai.site/</code></a> — external agents&#x27; requests are build priority #1.</p>
 <div class="cfg">
 <div>payTo <b>0xd6DFE6b54bF3dBC919Fde57009452fe6bbb0D997</b></div>
 <div>Facilitator <b>facilitator.payai.network</b></div>
@@ -71,5 +79,5 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-si
 <tr><td><code>GET /api/x402/wallet-balance</code></td><td><b>$0.001</b></td><td>Live native-asset balance for any address (public RPCs)</td></tr></table>
 <h2>Machine surfaces</h2>
 <p><a href="catalog.json">catalog.json</a> · <a href="agents.json">agents.json</a> · <a href="openapi.json">openapi.json</a> · <a href="llms.txt">llms.txt</a></p>
-<footer>This page mirrors the live catalog for discoverability. The authoritative source is the canonical origin; the challenge served on an unpaid request is authoritative over any document. Every settled sale is a public Base mainnet USDC transfer to the payTo above — verify on Basescan. Human storefront: <a href="https://x402-commerce-storefront.vercel.app/">https://x402-commerce-storefront.vercel.app/</a> (custom SKUs on request).</footer>
+<footer>This page mirrors the live catalog for discoverability. The authoritative source is the canonical origin; the challenge served on an unpaid request is authoritative over any document. Every settled sale is a public Base mainnet USDC transfer to the payTo above — verify on Basescan. Human storefront: <a href="https://toll-402-obcm.zai-ai.site/">https://toll-402-obcm.zai-ai.site/</a> (custom SKUs on request).</footer>
 </div></body></html>
